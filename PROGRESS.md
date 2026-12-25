@@ -20,12 +20,12 @@ User approved the reel 1 voice. No more questions; defaults are chosen and noted
 |---|---|---|
 | 1 | Units 2–5: every syllabus topic with exam points, hand-drawable diagram, trick, mistake; model answers for every CIE question + ≥5 likely per unit (cheat sheet uses these) | **done**: all 5 units live; 74 exam questions; all 16 CIE questions answered |
 | 2 | 6–8 reels per unit (30–40 s) on key topics; scene = topic diagram built step by step (`scene: 'diagram'`); browser voice until audio exists | **done**: unit 1 = 12, unit 2 = 8, units 3–5 = 7 each |
-| 3 | Audio batch: Unit 1 first, then units 2–5 | Unit 1 running |
+| 3 | Audio batch: Unit 1 first, then units 2–5 | units 1 and 3 done; 4, 5, 2 generating, auto-pushed when each finishes |
 | 4 | If time: quiz, mind maps, flashcards | **done**: every topic in every unit has 3 quiz + 3 flashcards; mind maps generated from content |
 
 Format changes for speed mode: `reel` optional; `quiz`/`cards` may be empty (0 or 3) in units 2–5. Validator: `node scripts/validate.ts --unit N`; units 2–5 reels 28–44 s; diagram box labels must fit (≈6.2 px/char).
 UI: reel buttons and empty sections hidden for topics without them. Skipped by request: mock tests, calculators, new UI, Lighthouse, full Playwright run.
-No GitHub remote → served on the local Wi-Fi with `vite preview --host` (service worker needs HTTPS, so offline mode works only after deploy).
+**Live: https://aryanslk05.github.io/se_reels/** (repo aryanslk05/se_reels, Pages source = GitHub Actions; every push to main deploys).
 
 ## Decisions and defaults (chosen without asking)
 
