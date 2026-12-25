@@ -13,9 +13,10 @@ export interface PlanItem {
 
 export const BUDGETS = [
   { min: 15, label: '15 min' },
-  { min: 60, label: '1 hour' },
-  { min: 180, label: '3 hours' },
-  { min: 480, label: 'Full day' },
+  { min: 60, label: '1 hr' },
+  { min: 180, label: '3 hrs' },
+  { min: 480, label: '8 hrs' },
+  { min: 720, label: '12 hrs' },
 ];
 
 export function buildPlan(units: Unit[], p: Progress, budget: number): PlanItem[] {

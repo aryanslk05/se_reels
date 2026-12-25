@@ -800,10 +800,10 @@
   }
 }
 
-/* time chooser: four equal buttons on one row, even at 360 px */
+/* time chooser: five equal buttons on one row, even at 360 px */
 .time-chips {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 6px;
 }
 .time-chips .chip {
