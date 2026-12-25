@@ -268,6 +268,20 @@ const unit3: Unit = {
       title: 'Architectural design and its decisions',
       idea: 'Architectural design decides the overall structure: the main components and how they connect. It is the bridge from requirements to design.',
       importance: 3,
+      reel: {
+        scene: 'diagram',
+        recap: 'Start from requirements, design the main components, then detail. NFRs shape the architecture: performance, security, safety, availability, maintainability.',
+        lines: [
+          { s: 'T', x: 'confused', t: 'Sir, why draw the architecture first? Why not just start coding the college ERP?' },
+          { s: 'C', x: 'explaining', t: 'Because changing the skeleton later costs a fortune. [1]We start from the requirements,' },
+          { s: 'C', x: 'explaining', t: '[2]then architectural design picks the main components and how they connect. [3]Only then comes detailed design.' },
+          { s: 'T', x: 'thinking', t: 'So who decides how the parts are arranged?' },
+          { s: 'C', x: 'explaining', t: '[4]Non-functional requirements. Performance wants a few big components. Security wants layers. Safety wants safety code in one place.' },
+          { s: 'C', x: 'explaining', t: '[5]Availability wants spare components. Maintainability wants small, simple ones.' },
+          { s: 'T', x: 'shocked', t: 'But big and small components fight each other!' },
+          { s: 'C', x: 'happy', t: 'Exactly. The architect balances them. That is the real job.' },
+        ],
+      },
       points: [
         { k: 'Architectural design', t: 'Understanding how a system should be organised and designing its overall structure. Output: an architectural model of the main components and their links.' },
         { k: 'First stage of design', t: 'It is the critical link between requirements engineering and design, and is usually done early, even in agile projects, because changing the architecture later is costly.' },
@@ -347,6 +361,19 @@ const unit3: Unit = {
       title: 'Architectural views (4+1 model)',
       idea: 'No single diagram can show a whole architecture, so we show it through several views: logical, process, development, physical, plus use cases.',
       importance: 3,
+      reel: {
+        scene: 'diagram',
+        recap: '4+1 = logical, process, development, physical views, tied together by use cases (scenarios).',
+        lines: [
+          { s: 'T', x: 'confused', t: 'One diagram for the whole hospital booking system. Easy, right?' },
+          { s: 'C', x: 'explaining', t: 'No. Different people need different pictures. So we use the four plus one view model.' },
+          { s: 'C', x: 'explaining', t: '[1]Logical view shows the key classes, like Patient and Doctor. [2]Process view shows what runs at run time.' },
+          { s: 'C', x: 'explaining', t: '[3]Development view shows the code modules for each team. [4]Physical view shows which hardware runs what.' },
+          { s: 'T', x: 'thinking', t: 'And the plus one?' },
+          { s: 'C', x: 'explaining', t: '[5]Use cases, or scenarios. They tie all four views together and show the design works.' },
+          { s: 'T', x: 'happy', t: 'Logical, process, development, physical, plus scenarios. Got it!' },
+        ],
+      },
       points: [
         { k: 'Why views', t: 'Each stakeholder needs a different picture. One diagram cannot show the classes, processes, code modules and hardware at once.' },
         { k: '4+1 view model', t: 'Proposed by Krutchen: four fundamental views linked by use cases or scenarios.' },
@@ -393,6 +420,19 @@ const unit3: Unit = {
       title: 'Architectural patterns',
       idea: 'An architectural pattern is a proven, reusable way of organising a system, with known strengths, weaknesses and places to use it.',
       importance: 3,
+      reel: {
+        scene: 'diagram',
+        recap: 'MVC: model holds data, view shows it, controller handles input. Also learn layered, repository, client-server, pipe and filter.',
+        lines: [
+          { s: 'T', x: 'confused', t: 'Why does everyone in web development keep saying M V C?' },
+          { s: 'C', x: 'explaining', t: 'It is an architectural pattern, a proven way to organise a system. [1]The Model holds the data, like your marks.' },
+          { s: 'C', x: 'explaining', t: '[2]The View shows that data, maybe as a table. [3]The Controller handles your clicks and key presses.' },
+          { s: 'C', x: 'explaining', t: '[4]The controller changes the model, and the model notifies the view when the data changes.' },
+          { s: 'C', x: 'explaining', t: '[5]The view sends user events to the controller, and the controller picks which view to show.' },
+          { s: 'T', x: 'thinking', t: 'Are there other patterns?' },
+          { s: 'C', x: 'happy', t: 'Layered, repository, client server, and pipe and filter. Learn all five, with when to use each.' },
+        ],
+      },
       points: [
         { k: 'Architectural pattern', t: 'A stylised, abstract description of good practice that has been tried in many systems. It says when it is useful and its pros and cons.' },
         { k: 'MVC', t: 'Separates data (Model) from presentation (View) and user interaction (Controller). Use when data has many views or interaction needs may change. Con: extra code for simple systems.' },
@@ -480,6 +520,20 @@ const unit3: Unit = {
       title: 'Application architectures',
       idea: 'Systems of the same type (banking, booking, compilers) share a generic architecture that can be used as a starting template.',
       importance: 3,
+      reel: {
+        scene: 'diagram',
+        recap: 'Transaction processing: I/O processing, application logic, transaction manager, database. Compilers are language processing systems.',
+        lines: [
+          { s: 'T', x: 'confused', t: 'IRCTC, bank apps, shopping sites. Does each one need a brand new design?' },
+          { s: 'C', x: 'explaining', t: 'No. They share one application architecture, transaction processing. [1]The request enters through input and output processing.' },
+          { s: 'C', x: 'explaining', t: '[2]Application logic applies the business rules, like checking if a seat is free.' },
+          { s: 'C', x: 'explaining', t: '[3]The transaction manager makes sure the booking finishes fully, or not at all.' },
+          { s: 'T', x: 'shocked', t: 'So no money gone without a ticket?' },
+          { s: 'C', x: 'happy', t: '[4]Right. Then the database stores the result. Information systems are built like this, in layers.' },
+          { s: 'T', x: 'thinking', t: 'And compilers?' },
+          { s: 'C', x: 'explaining', t: 'Those are language processing systems. Different family, same idea: a ready template to start from.' },
+        ],
+      },
       points: [
         { k: 'Application architecture', t: 'A generic architecture for a class of application systems that can be configured and adapted for a specific system.' },
         { k: 'Uses', t: 'Starting point for design; design checklist; way to organise team work; way to judge components for reuse; shared vocabulary for talking about systems.' },
@@ -546,6 +600,19 @@ const unit3: Unit = {
       title: 'Object-oriented design using the UML',
       idea: 'Go from requirements to objects in five steps: context, architecture, objects, design models, interfaces. Sommerville\'s example is a wilderness weather station.',
       importance: 3,
+      reel: {
+        scene: 'diagram',
+        recap: 'OO design steps: context and use cases, architecture, object classes, design models, interfaces.',
+        lines: [
+          { s: 'T', x: 'confused', t: 'Object oriented design. Where do I even start? Classes?' },
+          { s: 'C', x: 'explaining', t: 'Start from the outside. Sommerville uses a weather station in the wild. [1]First draw the system boundary.' },
+          { s: 'C', x: 'explaining', t: '[2]Then the systems around it. The weather information system [3]asks it to report weather and report status.' },
+          { s: 'C', x: 'explaining', t: '[4]The control system [5]can restart, shut down, reconfigure, power save or remote control it.' },
+          { s: 'T', x: 'thinking', t: 'And then classes?' },
+          { s: 'C', x: 'explaining', t: 'Yes. After context and use cases come architecture, object classes, design models like sequence and state diagrams, and interfaces.' },
+          { s: 'T', x: 'happy', t: 'Outside in. Like planning the college fest before booking chairs!' },
+        ],
+      },
       points: [
         { k: '1. Context and interactions', t: 'Understand the system\'s environment. System context model (structural: other systems around it) and interaction model (dynamic: use cases).' },
         { k: '2. Architectural design', t: 'Identify the main components (subsystems) and how they interact. Weather station: fault, configuration and power managers, communications, data collection, instruments.' },
@@ -594,6 +661,19 @@ const unit3: Unit = {
       title: 'Design patterns',
       idea: 'A design pattern is a proven solution to a common design problem, written so it can be reused in many programs.',
       importance: 2,
+      reel: {
+        scene: 'diagram',
+        recap: 'Design pattern = name, problem, solution, consequences. Observer: one subject, many observers updated on change.',
+        lines: [
+          { s: 'T', x: 'confused', t: 'My cricket app shows the score as a board, a graph and a banner. How do all three stay updated?' },
+          { s: 'C', x: 'explaining', t: 'Use the Observer design pattern. [1]The Subject can attach, detach and notify its observers.' },
+          { s: 'C', x: 'explaining', t: '[2]Each Observer has an update method. One subject, many observers.' },
+          { s: 'C', x: 'explaining', t: '[3]The concrete subject holds the real score. [4]The concrete observers are the board, graph and banner.' },
+          { s: 'C', x: 'explaining', t: '[5]When notified, each one reads the new state from the subject.' },
+          { s: 'T', x: 'thinking', t: 'So what is a design pattern in general?' },
+          { s: 'C', x: 'happy', t: 'A proven solution to a common problem. Four elements: name, problem, solution, and consequences.' },
+        ],
+      },
       points: [
         { k: 'Design pattern', t: 'A description of a common problem and the essence of its solution, abstract enough to reuse in different settings. Usually uses inheritance and polymorphism.' },
         { k: 'Origin', t: 'Idea from architect Christopher Alexander; made popular in software by the "Gang of Four" book (Gamma et al., 1995).' },
@@ -640,6 +720,19 @@ const unit3: Unit = {
       title: 'Implementation issues',
       idea: 'Beyond coding: reuse what exists, manage changing versions, and build on a host machine for a different target machine.',
       importance: 3,
+      reel: {
+        scene: 'diagram',
+        recap: 'Implementation issues: reuse, configuration management (version, integration, problem tracking, release), host-target development.',
+        lines: [
+          { s: 'T', x: 'confused', t: 'Implementation just means coding, right?' },
+          { s: 'C', x: 'explaining', t: 'Sommerville lists three bigger issues: reuse, configuration management, and host target development.' },
+          { s: 'C', x: 'explaining', t: '[1]Configuration management handles a system that keeps changing. [2]Version management tracks every version, like Git.' },
+          { s: 'C', x: 'explaining', t: '[3]System integration builds the right versions together. [4]Problem tracking records bugs and who fixes them.' },
+          { s: 'C', x: 'explaining', t: '[5]Release management plans and ships new versions to users.' },
+          { s: 'T', x: 'thinking', t: 'And host target?' },
+          { s: 'C', x: 'happy', t: 'You build the UPI app on your laptop, the host, and it runs on a phone, the target.' },
+        ],
+      },
       points: [
         { k: 'Reuse', t: 'Most modern software is built by reusing existing components or systems instead of writing everything new.' },
         { k: 'Reuse levels', t: 'Abstraction level (reuse design knowledge, e.g. patterns); object level (library objects); component level (components and frameworks); system level (whole application systems).' },
