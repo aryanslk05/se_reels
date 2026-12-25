@@ -18,10 +18,10 @@ User approved the reel 1 voice. No more questions; defaults are chosen and noted
 
 | Step | What | Status |
 |---|---|---|
-| 1 | Units 2–5: every syllabus topic with exam points, hand-drawable diagram, trick, mistake; model answers for every CIE question + ≥5 likely per unit (cheat sheet uses these) | in progress (one subagent per unit) |
-| 2 | 6–8 reels per unit (30–40 s) on key topics; scene = topic diagram built step by step (`scene: 'diagram'`); browser voice until audio exists | waiting |
+| 1 | Units 2–5: every syllabus topic with exam points, hand-drawable diagram, trick, mistake; model answers for every CIE question + ≥5 likely per unit (cheat sheet uses these) | **done**: all 5 units live; 74 exam questions; all 16 CIE questions answered |
+| 2 | 6–8 reels per unit (30–40 s) on key topics; scene = topic diagram built step by step (`scene: 'diagram'`); browser voice until audio exists | units 3, 4, 5 done (7 reels each); unit 2 in progress |
 | 3 | Audio batch: Unit 1 first, then units 2–5 | Unit 1 running |
-| 4 | If time: quiz, mind maps, flashcards | waiting |
+| 4 | If time: quiz, mind maps, flashcards | units 3, 4, 5 quiz + cards done; mind maps are generated from the content automatically; unit 2 in progress |
 
 Format changes for speed mode: `reel` optional; `quiz`/`cards` may be empty (0 or 3) in units 2–5. Validator: `node scripts/validate.ts --unit N`; units 2–5 reels 28–44 s; diagram box labels must fit (≈6.2 px/char).
 UI: reel buttons and empty sections hidden for topics without them. Skipped by request: mock tests, calculators, new UI, Lighthouse, full Playwright run.
