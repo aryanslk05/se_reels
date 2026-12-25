@@ -272,14 +272,14 @@ const unit3: Unit = {
         scene: 'diagram',
         recap: 'Start from requirements, design the main components, then detail. NFRs shape the architecture: performance, security, safety, availability, maintainability.',
         lines: [
-          { s: 'T', x: 'confused', t: 'Sir, why draw the architecture first? Why not just start coding the college ERP?' },
-          { s: 'C', x: 'explaining', t: 'Because changing the skeleton later costs a fortune. [1]We start from the requirements,' },
+          { s: 'T', x: 'confused', t: 'Why draw the architecture first? Why not just code the college ERP?' },
+          { s: 'C', x: 'explaining', t: 'Changing the skeleton later costs a fortune. [1]Start from the requirements,' },
           { s: 'C', x: 'explaining', t: '[2]then architectural design picks the main components and how they connect. [3]Only then comes detailed design.' },
           { s: 'T', x: 'thinking', t: 'So who decides how the parts are arranged?' },
-          { s: 'C', x: 'explaining', t: '[4]Non-functional requirements. Performance wants a few big components. Security wants layers. Safety wants safety code in one place.' },
+          { s: 'C', x: 'explaining', t: '[4]Non-functional requirements. Performance wants big components, security wants layers, safety wants one safe place.' },
           { s: 'C', x: 'explaining', t: '[5]Availability wants spare components. Maintainability wants small, simple ones.' },
           { s: 'T', x: 'shocked', t: 'But big and small components fight each other!' },
-          { s: 'C', x: 'happy', t: 'Exactly. The architect balances them. That is the real job.' },
+          { s: 'C', x: 'happy', t: 'Exactly. The architect balances them.' },
         ],
       },
       points: [
@@ -425,7 +425,7 @@ const unit3: Unit = {
         recap: 'MVC: model holds data, view shows it, controller handles input. Also learn layered, repository, client-server, pipe and filter.',
         lines: [
           { s: 'T', x: 'confused', t: 'Why does everyone in web development keep saying M V C?' },
-          { s: 'C', x: 'explaining', t: 'It is an architectural pattern, a proven way to organise a system. [1]The Model holds the data, like your marks.' },
+          { s: 'C', x: 'explaining', t: 'It is a proven architectural pattern. [1]The Model holds the data, like your marks.' },
           { s: 'C', x: 'explaining', t: '[2]The View shows that data, maybe as a table. [3]The Controller handles your clicks and key presses.' },
           { s: 'C', x: 'explaining', t: '[4]The controller changes the model, and the model notifies the view when the data changes.' },
           { s: 'C', x: 'explaining', t: '[5]The view sends user events to the controller, and the controller picks which view to show.' },
@@ -525,13 +525,13 @@ const unit3: Unit = {
         recap: 'Transaction processing: I/O processing, application logic, transaction manager, database. Compilers are language processing systems.',
         lines: [
           { s: 'T', x: 'confused', t: 'IRCTC, bank apps, shopping sites. Does each one need a brand new design?' },
-          { s: 'C', x: 'explaining', t: 'No. They share one application architecture, transaction processing. [1]The request enters through input and output processing.' },
-          { s: 'C', x: 'explaining', t: '[2]Application logic applies the business rules, like checking if a seat is free.' },
+          { s: 'C', x: 'explaining', t: 'No. They share one architecture, transaction processing. [1]Input and output processing takes the request.' },
+          { s: 'C', x: 'explaining', t: '[2]Application logic applies the rules, like checking seats.' },
           { s: 'C', x: 'explaining', t: '[3]The transaction manager makes sure the booking finishes fully, or not at all.' },
           { s: 'T', x: 'shocked', t: 'So no money gone without a ticket?' },
           { s: 'C', x: 'happy', t: '[4]Right. Then the database stores the result. Information systems are built like this, in layers.' },
           { s: 'T', x: 'thinking', t: 'And compilers?' },
-          { s: 'C', x: 'explaining', t: 'Those are language processing systems. Different family, same idea: a ready template to start from.' },
+          { s: 'C', x: 'explaining', t: 'Language processing systems. Another ready template.' },
         ],
       },
       points: [
@@ -605,7 +605,7 @@ const unit3: Unit = {
         recap: 'OO design steps: context and use cases, architecture, object classes, design models, interfaces.',
         lines: [
           { s: 'T', x: 'confused', t: 'Object oriented design. Where do I even start? Classes?' },
-          { s: 'C', x: 'explaining', t: 'Start from the outside. Sommerville uses a weather station in the wild. [1]First draw the system boundary.' },
+          { s: 'C', x: 'explaining', t: 'Start outside. Take the Sommerville weather station. [1]Draw the system boundary.' },
           { s: 'C', x: 'explaining', t: '[2]Then the systems around it. The weather information system [3]asks it to report weather and report status.' },
           { s: 'C', x: 'explaining', t: '[4]The control system [5]can restart, shut down, reconfigure, power save or remote control it.' },
           { s: 'T', x: 'thinking', t: 'And then classes?' },
