@@ -296,8 +296,16 @@ const unit3: Unit = {
       diagram: archDesign,
       trick: 'NFR to architecture map "PSSAM": Performance → big components, Security → layers, Safety → localise, Availability → redundancy, Maintainability → small parts.',
       mistake: 'Describing only one diagram. Architectural design is a set of decisions; always say it is shaped by non-functional requirements, and mention the conflict (e.g. performance vs maintainability).',
-      quiz: [],
-      cards: [],
+      quiz: [
+        { q: "A UPI switch must handle thousands of payments per second with low delay. Which architectural choice helps most?", options: ["Many tiny components on different servers", "Critical operations in a few large components on one platform", "A shared repository for all data", "More layers of security checks"], a: 1, why: "For performance, Sommerville says localise critical operations in a few large components to cut communication." },
+        { q: "The output of architectural design is…", options: ["Source code", "A test plan", "An architectural model of main components and their relationships"], a: 2, why: "Architectural design identifies the main structural components and links between them, shown as an architectural model." },
+        { q: "Which pair of NFRs often conflict in architecture?", options: ["Performance and maintainability", "Security and safety", "Availability and reliability", "Usability and acceptability"], a: 0, why: "Performance wants large components; maintainability wants small, self-contained ones." },
+      ],
+      cards: [
+        { front: "What is architectural design?", back: "Understanding how a system should be organised and designing its overall structure: the main components and their relationships. It links requirements engineering and design." },
+        { front: "Three advantages of an explicit architecture?", back: "Stakeholder communication, system analysis (check NFRs early), large-scale reuse." },
+        { front: "Architecture choice for each NFR?", back: "Performance: few large components. Security: layers, critical assets inside. Safety: localise safety features. Availability: redundant components. Maintainability: small, self-contained components." },
+      ],
       questions: [
         {
           id: 'u3-q-what-arch',
@@ -387,8 +395,16 @@ const unit3: Unit = {
       diagram: views41,
       trick: '"Lovely Pani Puri Daily": Logical, Process, Development, Physical, plus 1 for use cases tying them.',
       mistake: 'Mixing up process view (run-time processes) and development view (code modules for teams). Also forgetting that the "+1" is use cases or scenarios.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        { q: "A system engineer is planning which servers of a hospital booking system run which components. Which view helps?", options: ["Logical view", "Development view", "Physical view", "Process view"], a: 2, why: "The physical view shows the hardware and how components are distributed across processors." },
+        { q: "In the 4+1 model, what is the \"+1\"?", options: ["Use cases or scenarios", "The database view", "The security view"], a: 0, why: "Use cases or scenarios link the four views together." },
+        { q: "Which view shows the system as interacting processes at run time?", options: ["Development view", "Process view", "Logical view"], a: 1, why: "The process view shows run-time processes and helps judge performance and availability." },
+      ],
+      cards: [
+        { front: "Name the 4+1 views.", back: "Logical, process, development, physical, plus use cases (scenarios) that link them." },
+        { front: "Logical view vs development view?", back: "Logical: key abstractions as objects or classes. Development: how the software is split into components for developers and teams." },
+        { front: "Why use several architectural views?", back: "One diagram cannot show everything; each stakeholder needs a different picture of the same architecture." },
+      ],
       questions: [
         {
           id: 'u3-q-views',
@@ -446,8 +462,16 @@ const unit3: Unit = {
       diagram: mvc,
       trick: '"My Lazy Robot Can Pipe": MVC, Layered, Repository, Client-server, Pipe and filter.',
       mistake: 'Drawing pipe and filter with boxes for data and no transformations. Filters are verbs (Read, Identify, Issue); pipes are the arrows carrying data.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        { q: "A bank runs a nightly batch: read transactions, validate them, compute interest, print statements. Best pattern?", options: ["MVC", "Repository", "Pipe and filter", "Client-server"], a: 2, why: "Data processed in separate transformation stages is the classic pipe and filter case." },
+        { q: "An exam portal shows the same marks as a table, a graph and a report card, and the screens may change later. Best pattern?", options: ["Model-View-Controller", "Pipe and filter", "Repository"], a: 0, why: "MVC is used when there are several ways to view and interact with the same data." },
+        { q: "Which pattern has a single central data store that all tools use, like an IDE?", options: ["Layered", "Client-server", "Pipe and filter", "Repository"], a: 3, why: "In the repository pattern, components interact only through a shared central repository." },
+      ],
+      cards: [
+        { front: "Five architectural patterns in Sommerville?", back: "MVC, layered, repository, client-server, pipe and filter." },
+        { front: "Pipe and filter: pros and cons?", back: "Pros: easy to understand, reusable filters, matches business workflows, easy to extend. Cons: data format must be agreed, parsing overhead, poor for interactive systems." },
+        { front: "Client-server: when and main weakness?", back: "When a shared database is used from many places or load varies. Weakness: each service is a single point of failure and network performance is unpredictable." },
+      ],
       questions: [
         {
           id: 'u3-q-pipe',
@@ -547,8 +571,16 @@ const unit3: Unit = {
       diagram: tpSystem,
       trick: 'Two big families: "TP" (Transaction Processing, think IRCTC booking) and "LP" (Language Processing, think your C compiler).',
       mistake: 'Confusing application architectures with architectural patterns. A pattern (layered, MVC) is a style; an application architecture is a template for one type of system (TP, information system, compiler).',
-      quiz: [],
-      cards: [],
+      quiz: [
+        { q: "Booking a train seat on IRCTC is an example of which application type?", options: ["Language processing system", "Transaction processing system", "Embedded control system"], a: 1, why: "It processes user requests to read and update a database as transactions." },
+        { q: "Which component ensures a transaction completes fully or not at all?", options: ["I/O processing", "Application logic", "Transaction manager", "User interface"], a: 2, why: "The transaction manager controls whole transactions so the database stays consistent." },
+        { q: "A compiler is an example of a…", options: ["Language processing system", "Transaction processing system", "Information system"], a: 0, why: "It translates one language into another form." },
+      ],
+      cards: [
+        { front: "Uses of application architectures?", back: "Starting point for design, design checklist, organising team work, assessing components for reuse, shared vocabulary." },
+        { front: "Layers of an information system?", back: "User interface; user communications, authentication and authorisation; information retrieval and modification; transaction management and database." },
+        { front: "Parts of a language processing system (compiler)?", back: "Lexical analyser, syntax analyser, semantic analyser, code generator, with a symbol table and syntax tree." },
+      ],
       questions: [
         {
           id: 'u3-q-college',
@@ -626,8 +658,16 @@ const unit3: Unit = {
       diagram: weatherUseCase,
       trick: '"Can All Owls Design Interfaces?": Context, Architecture, Objects, Design models, Interfaces.',
       mistake: 'Jumping straight to a class diagram. Start with context and use cases, then architecture, then classes; and state which design models you use (sequence, state).',
-      quiz: [],
-      cards: [],
+      quiz: [
+        { q: "What is the first activity in Sommerville's OO design process?", options: ["Identify object classes", "Understand the system context and external interactions", "Specify interfaces", "Write the code"], a: 1, why: "You first understand the environment with context and interaction (use case) models." },
+        { q: "To show how a weather station moves between Shutdown, Running and Collecting, use a…", options: ["Sequence diagram", "Use case diagram", "State machine diagram"], a: 2, why: "State machine models show how an object changes state in response to events." },
+        { q: "Picking nouns from a food delivery app description to find classes like Order and Restaurant is called…", options: ["Grammatical analysis", "Refactoring", "Pipe and filter", "Interface specification"], a: 0, why: "The grammatical approach takes nouns as objects and verbs as operations." },
+      ],
+      cards: [
+        { front: "Five stages of OO design (Sommerville)?", back: "Understand context and interactions, design the architecture, identify object classes, develop design models, specify interfaces." },
+        { front: "Three ways to identify object classes?", back: "Grammatical analysis (nouns and verbs), tangible things in the domain, scenario-based analysis." },
+        { front: "Structural vs dynamic design models?", back: "Structural (static) show classes and relationships. Dynamic show interactions at run time, e.g. sequence and state machine models." },
+      ],
       questions: [
         {
           id: 'u3-q-oo-design',
@@ -687,8 +727,16 @@ const unit3: Unit = {
       diagram: observer,
       trick: 'Four elements "N-P-S-C": Name, Problem, Solution, Consequences. Four patterns "OFID": Observer, Facade, Iterator, Decorator.',
       mistake: 'Confusing design patterns (classes and objects inside one program) with architectural patterns (whole-system structure like layered or MVC).',
-      quiz: [],
-      cards: [],
+      quiz: [
+        { q: "A stock app must show one share price as a graph, a table and a ticker, all updating together. Which pattern?", options: ["Facade", "Observer", "Iterator", "Decorator"], a: 1, why: "Observer keeps many displays in sync with one subject." },
+        { q: "Which is NOT one of the four essential elements of a design pattern?", options: ["Name", "Problem description", "Source code", "Consequences"], a: 2, why: "The elements are name, problem, solution description and consequences; the solution is a template, not code." },
+        { q: "Which pattern gives one simple interface to a group of related objects?", options: ["Iterator", "Observer", "Facade"], a: 2, why: "Facade tidies many related objects behind one interface." },
+      ],
+      cards: [
+        { front: "What is a design pattern?", back: "A reusable description of a common problem and the essence of its solution, abstract enough to use in many settings." },
+        { front: "Four elements of a design pattern?", back: "Name, problem description, solution description, consequences." },
+        { front: "Observer, Facade, Iterator, Decorator in one line each?", back: "Observer: many displays of one state. Facade: one interface to many objects. Iterator: walk a collection. Decorator: add behaviour at run time." },
+      ],
       questions: [
         {
           id: 'u3-q-observer',
@@ -746,8 +794,16 @@ const unit3: Unit = {
       diagram: cmDiagram,
       trick: 'Implementation issues "RCH": Reuse, Configuration management, Host-target. CM activities "VSPR": Version, System integration, Problem tracking, Release.',
       mistake: 'Writing "implementation = coding" only. Sommerville\'s implementation issues are reuse, configuration management and host-target development, not syntax or coding style.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        { q: "Using a ready payment gateway library in a food delivery app is reuse at which level?", options: ["Abstraction level", "Object level", "System level"], a: 1, why: "Reusing objects from a library is object-level reuse." },
+        { q: "Which configuration management activity keeps track of different versions of each component?", options: ["Release management", "Problem tracking", "Version management", "System integration"], a: 2, why: "Version management tracks component versions and stops developers overwriting each other." },
+        { q: "You develop an Android app on a laptop and test it on an emulator. The laptop is the…", options: ["Host (development platform)", "Target (execution platform)", "Repository"], a: 0, why: "Software is developed on the host and runs on the target." },
+      ],
+      cards: [
+        { front: "Three implementation issues in Sommerville?", back: "Reuse, configuration management, host-target development." },
+        { front: "Four levels of reuse?", back: "Abstraction (patterns), object (libraries), component (frameworks), system (application systems)." },
+        { front: "Four configuration management activities?", back: "Version management, system integration, problem tracking, release management." },
+      ],
       questions: [
         {
           id: 'u3-q-impl',
@@ -794,8 +850,16 @@ const unit3: Unit = {
       diagram: licences,
       trick: 'GPL = "Give Program Later" (you must give your code back). BSD = "Be Super Delighted", use it freely.',
       mistake: 'Saying open source means "no licence" or "no rules". Open source code is still owned by its developers, and the licence (GPL, LGPL, BSD) sets legal conditions.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        { q: "A company uses a GPL library inside its product. What must it do?", options: ["Nothing", "Make its product open source too", "Only credit the author"], a: 1, why: "GPL is reciprocal: software using GPL code must also be open source." },
+        { q: "Which licence lets you use code in a closed, paid product without publishing changes?", options: ["GPL", "BSD", "None of them"], a: 1, why: "BSD is non-reciprocal; you only need to credit the original author." },
+        { q: "How do most open source companies earn money?", options: ["Selling licences", "Selling support and services", "Advertising only", "Government grants only"], a: 1, why: "The software is free; the business is support, services and add-ons." },
+      ],
+      cards: [
+        { front: "What is open source development?", back: "Source code is published and volunteers are invited to take part in its development." },
+        { front: "GPL vs LGPL vs BSD?", back: "GPL: reciprocal, your system must be open source. LGPL: you can link to it without publishing your code. BSD: non-reciprocal, use freely with credit." },
+        { front: "Licence management practices?", back: "Record components and licences, know licence types, know component evolution, educate staff, audit systems, join the community." },
+      ],
       questions: [
         {
           id: 'u3-q-open-source',
