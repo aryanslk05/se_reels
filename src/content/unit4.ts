@@ -271,8 +271,16 @@ const unit4: Unit = {
       diagram: testStages,
       trick: 'U-C-S = "Use Comes Small to big": Unit (one class), Component (interfaces), System (everything).',
       mistake: 'Mixing up component testing and system testing. Component testing checks the interfaces of a few joined units; system testing checks the whole integrated system and its emergent behaviour.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        { q: "A developer tests only the calculateFare() method of an IRCTC booking class, using a mock for the database. This is...", options: ["System testing","Unit testing","Release testing","Acceptance testing"], a: 1, why: "One class or method tested alone is unit testing; mock objects stand in for slow parts like a database." },
+        { q: "An exam portal accepts marks 0 to 100. Which set of test inputs best uses partition and boundary testing?", options: ["10, 20, 30","50 only","-1, 0, 50, 100, 101"], a: 2, why: "Test each partition (invalid below, valid, invalid above) and the values on its boundaries." },
+        { q: "A caller passes parameters to a component in the wrong order. Which interface error is this?", options: ["Timing error","Interface misunderstanding","Interface misuse"], a: 2, why: "Wrong type or order of parameters is interface misuse. Misunderstanding is a wrong assumption about behaviour." },
+      ],
+      cards: [
+        { front: "Three levels of development testing?", back: "Unit testing (one class), component testing (interfaces of joined units), system testing (whole integrated system)." },
+        { front: "Verification vs validation?", back: "Verification: are we building the product right (meets the spec)? Validation: are we building the right product (meets real needs)?" },
+        { front: "Three parts of an automated unit test?", back: "Setup part (inputs and expected output), call part (call the method), assertion part (compare result with expected)." },
+      ],
       questions: [
         {
           id: 'u4-q-unit-comp-sys',
@@ -380,8 +388,16 @@ const unit4: Unit = {
       diagram: tddCycle,
       trick: 'Red, Green, Refactor: test fails (red), code passes (green), clean up (refactor).',
       mistake: 'Saying TDD means "test at the end of each sprint". In TDD the test is written BEFORE the code, for every small piece.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        { q: "In TDD, what should happen the first time you run a newly written test?", options: ["It should fail","It should pass","It should be skipped"], a: 0, why: "The code does not exist yet, so the new test fails. That shows the test really checks something." },
+        { q: "Which is NOT a benefit of TDD listed by Sommerville?", options: ["Code coverage","Regression testing","No need for system testing","Simplified debugging"], a: 2, why: "TDD still needs system testing. Its benefits are coverage, regression testing, simpler debugging and documentation." },
+        { q: "A food app team writes the whole coupon module, then tests it, and struggles to find a bug in 300 lines. They used...", options: ["Test-driven development","Test-after development","Stress testing"], a: 1, why: "Writing tests after the code is test-after development; debugging is harder because the fault can be anywhere." },
+      ],
+      cards: [
+        { front: "Steps of the TDD cycle?", back: "Identify new functionality, write a test, run it (fails), implement and refactor, run all tests, then pick the next piece." },
+        { front: "Four benefits of TDD?", back: "Code coverage, regression testing, simplified debugging, system documentation." },
+        { front: "TDD vs test-after: key difference?", back: "TDD writes the test before the code for each small step; test-after writes tests once the code is complete." },
+      ],
       questions: [
         {
           id: 'u4-q-test-after',
@@ -473,8 +489,16 @@ const unit4: Unit = {
       diagram: releaseTypes,
       trick: 'R-S-P: Requirements, Scenario, Performance. "Release Saves Programmers".',
       mistake: 'Saying release testing is done by the developers. It should be done by a separate team, and it checks requirements, not just bugs.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        { q: "Who should ideally do release testing?", options: ["The developers who wrote the code","A separate team not involved in development","Only the end users"], a: 1, why: "Release testing is done by an independent team; developers do system testing." },
+        { q: "A hospital system test checks: \"If the patient is allergic to a drug, prescribing it shows a warning\". This is...", options: ["Requirements-based testing","Performance testing","Unit testing","Beta testing"], a: 0, why: "A test written directly from one requirement is requirements-based testing." },
+        { q: "An exam portal is loaded beyond its maximum design load to see how it fails. This is...", options: ["Scenario testing","Acceptance testing","Stress testing"], a: 2, why: "Stress testing goes past the design limit to check the system fails gently and to find load-only defects." },
+      ],
+      cards: [
+        { front: "Three kinds of release testing?", back: "Requirements-based testing, scenario testing, performance testing." },
+        { front: "Release testing vs system testing?", back: "Release testing: separate team, checks requirements (validation). System testing: development team, hunts bugs (defect testing)." },
+        { front: "Why is release testing called black-box testing?", back: "Tests are derived from the specification; testers do not look at the code." },
+      ],
       questions: [
         {
           id: 'u4-q-hospital',
@@ -566,8 +590,16 @@ const unit4: Unit = {
       diagram: userTypes,
       trick: 'A-B-A: Alpha (with us), Beta (out there), Acceptance (pay or not).',
       mistake: 'Calling beta testing "testing by the developers". Alpha is with the developers; beta is by many outside users.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        { q: "A new app is released early to thousands of users who report problems. This is...", options: ["Alpha testing","Acceptance testing","Beta testing"], a: 2, why: "An early release to a large group of users is beta testing." },
+        { q: "Which is the LAST stage of the acceptance testing process?", options: ["Negotiate test results","Accept or reject system","Run acceptance tests","Derive acceptance tests"], a: 1, why: "The process ends with the customer deciding to accept or reject the system." },
+        { q: "Why is user testing needed even after good system testing?", options: ["Users write the code","The real user environment affects reliability, performance and usability","It replaces unit testing"], a: 1, why: "Testers cannot fully copy the real working environment of users." },
+      ],
+      cards: [
+        { front: "Alpha, beta, acceptance testing?", back: "Alpha: users test with the developers. Beta: early release to many users. Acceptance: customer tests to decide whether to accept." },
+        { front: "Six stages of acceptance testing?", back: "Define criteria, plan testing, derive tests, run tests, negotiate results, accept or reject the system." },
+        { front: "User testing in agile?", back: "A user is part of the team and helps write tests, so there is no separate acceptance stage. Risk: that user may not be typical." },
+      ],
       questions: [
         {
           id: 'u4-q-acceptance',
@@ -627,8 +659,16 @@ const unit4: Unit = {
       diagram: evolution,
       trick: 'C-I-R-I-R: "Can I Really Improve Releases?" Change request, Impact analysis, Release planning, Implement, Release.',
       mistake: 'Drawing evolution as a straight line that ends. It is a loop: each release produces new change requests.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        { q: "Which stage of the evolution process estimates which parts are affected and the cost of a change?", options: ["Release planning","Impact analysis","System release"], a: 1, why: "Impact analysis works out what the change affects and what it costs." },
+        { q: "A critical bug in a UPI app is fixed directly in the code and shipped the same day. This is...", options: ["An urgent (emergency) change","Reengineering","Release planning"], a: 0, why: "Urgent changes skip normal planning; the documents must be updated later." },
+        { q: "Which is NOT one of the change types chosen in release planning?", options: ["Fault repair","Platform adaptation","System enhancement","Phase-out"], a: 3, why: "Release planning covers fault repair, platform adaptation and system enhancement. Phase-out is a life stage." },
+      ],
+      cards: [
+        { front: "Stages of the software evolution process?", back: "Change requests, impact analysis, release planning, change implementation, system release (then it loops)." },
+        { front: "Life stages of a software system?", back: "Development, evolution, servicing (small fixes only), phase-out." },
+        { front: "Risk of urgent changes?", back: "The code is changed quickly but the design and documents are not, so they drift apart." },
+      ],
       questions: [
         {
           id: 'u4-q-evolution',
@@ -687,8 +727,16 @@ const unit4: Unit = {
       diagram: legacyGrid,
       trick: 'Four Rs and an S: Retain, Reengineer, Replace, or Scrap. Place the system on the value vs quality grid.',
       mistake: 'Saying a legacy system is "just old software". It is a socio-technical system: hardware, data, processes and business rules as well as code.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        { q: "A legacy system has high business value but low quality. The best strategy is...", options: ["Scrap it","Reengineer or replace it","Leave it with no changes"], a: 1, why: "High value, low quality: reengineer it, or replace it if a suitable system exists." },
+        { q: "Which is NOT an element of a legacy system as a socio-technical system?", options: ["Business processes","Application data","Business policies and rules","Marketing budget"], a: 3, why: "Elements: hardware, support software, application software, application data, business processes, policies and rules." },
+        { q: "Why is it risky for a bank to replace its old COBOL system?", options: ["COBOL runs too fast","Business rules are hidden in the code and there is no full specification","New systems never need testing"], a: 1, why: "Missing specs and embedded business rules make replacement risky and costly." },
+      ],
+      cards: [
+        { front: "What is a legacy system?", back: "An older system built with outdated languages and technology that the business still depends on." },
+        { front: "Four legacy management strategies?", back: "Scrap it, keep it with regular maintenance, reengineer it, replace it." },
+        { front: "Two factors for assessing a legacy system?", back: "Business value and system quality (of the application and its environment)." },
+      ],
       questions: [
         {
           id: 'u4-q-legacy',
@@ -749,8 +797,16 @@ const unit4: Unit = {
       diagram: maintTypes,
       trick: 'F-E-A: Fix, Environment, Add. And A is the biggest (about 58%).',
       mistake: 'Thinking maintenance is mostly bug fixing. Most effort goes to adding or changing functionality.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        { q: "Which type of maintenance takes the largest share of effort?", options: ["Fault repair","Environmental adaptation","Functionality addition or modification"], a: 2, why: "Adding or changing functionality takes over half of maintenance effort." },
+        { q: "A college ERP is changed to run on a new cloud server and OS. This is...", options: ["Fault repair","Environmental adaptation","Refactoring","Functionality addition"], a: 1, why: "Adapting to new hardware or support software is environmental adaptation." },
+        { q: "Removing duplicate code and splitting long methods, done continuously, is...", options: ["Reengineering","Refactoring","Reverse engineering"], a: 1, why: "Refactoring is small, ongoing improvement to remove bad smells; reengineering is a one-off big job." },
+      ],
+      cards: [
+        { front: "Three types of software maintenance?", back: "Fault repair, environmental adaptation, functionality addition or modification." },
+        { front: "Refactoring vs reengineering?", back: "Refactoring: small, continuous code improvements. Reengineering: one-off restructuring of a decayed system." },
+        { front: "Examples of bad smells in code?", back: "Duplicate code, long methods, switch statements, data clumping, speculative generality." },
+      ],
       questions: [
         {
           id: 'u4-q-maintenance',

@@ -139,14 +139,11 @@ const tpSystem: Diagram = {
   items: [
     actor(1, 16, 22, 'User'),
     arr(1, [30, 47], [40, 47]),
-    box(1, 40, 24, 76, 46, 'I/O
-processing', 'accent'),
+    box(1, 40, 24, 76, 46, 'I/O\nprocessing', 'accent'),
     arr(2, [116, 47], [130, 47]),
-    box(2, 130, 24, 76, 46, 'Application
-logic'),
+    box(2, 130, 24, 76, 46, 'Application\nlogic'),
     arr(3, [206, 47], [220, 47]),
-    box(3, 220, 24, 76, 46, 'Transaction
-manager'),
+    box(3, 220, 24, 76, 46, 'Transaction\nmanager'),
     arr(4, [258, 70], [258, 86]),
     box(4, 220, 86, 76, 30, 'Database', 'soft'),
   ],

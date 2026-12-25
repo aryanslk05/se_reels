@@ -85,7 +85,7 @@ function checkTopic(u: number, t: Topic, idx: number, ids: Set<string>, scenesSr
   } else {
     if (!nonEmpty(t.reel.recap)) err(w, 'reel recap missing');
     if (!nonEmpty(t.reel.scene)) err(w, 'reel scene missing');
-    else if (!new RegExp(`\\b${t.reel.scene}\\s*:`).test(scenesSrc)) err(w, `scene "${t.reel.scene}" not found in src/reel/scenes/u${u}.tsx`);
+    else if (t.reel.scene !== 'diagram' && !new RegExp(`\\b${t.reel.scene}\\s*:`).test(scenesSrc)) err(w, `scene "${t.reel.scene}" not found in src/reel/scenes/u${u}.tsx`);
     let last = 0;
     let hasT = false;
     let hasC = false;

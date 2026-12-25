@@ -318,6 +318,19 @@ const unit5: Unit = {
       title: 'Management activities',
       idea: 'A project manager makes sure software is delivered on time, within budget, meeting expectations, with a happy team.',
       importance: 2,
+      reel: {
+        scene: 'diagram',
+        recap: 'Five jobs: planning, risk management, people management, reporting, proposal writing.',
+        lines: [
+          { s: 'T', x: 'confused', t: 'Project manager? Is that the person who just shouts deadline every morning?' },
+          { s: 'C', x: 'explaining', t: 'No. [1]A project manager keeps the project on time, on budget, and the team happy.' },
+          { s: 'C', x: 'explaining', t: '[2]First, project planning and risk management. Plan the work, and spot trouble early.' },
+          { s: 'C', x: 'explaining', t: '[3]Then people management. Pick the team and keep them motivated.' },
+          { s: 'C', x: 'explaining', t: '[4]Finally, reporting to the client, and writing the proposal that wins the contract.' },
+          { s: 'T', x: 'thinking', t: 'So for an IRCTC booking app, the manager plans, watches risks, and reports every week?' },
+          { s: 'C', x: 'happy', t: 'Exactly. And software is invisible, so tracking progress is extra hard.' },
+        ],
+      },
       points: [
         { k: 'Project management', t: 'Making sure software is delivered on time and on budget, and meets the needs of the people who pay for it.' },
         { k: 'Success criteria', t: 'Deliver on time, keep costs within budget, deliver software that meets the customer\'s expectations, keep a well-working team.' },
@@ -365,6 +378,19 @@ const unit5: Unit = {
       title: 'Risk management',
       idea: 'Spot what can go wrong, judge how likely and how bad it is, plan for it, and keep watching.',
       importance: 3,
+      reel: {
+        scene: 'diagram',
+        recap: 'Identify, analyse, plan, monitor, repeat. Strategies: avoid, minimise, contingency.',
+        lines: [
+          { s: 'T', x: 'shocked', t: 'Our food delivery app crashed on launch day. Could we have seen it coming?' },
+          { s: 'C', x: 'explaining', t: 'Yes, with risk management. [1]First, risk identification. List everything that can go wrong.' },
+          { s: 'C', x: 'explaining', t: '[2]Next, risk analysis. Judge each risk\'s probability, and how serious its effect is.' },
+          { s: 'C', x: 'explaining', t: '[3]Then risk planning. Avoid it, minimise it, or keep a contingency plan ready.' },
+          { s: 'C', x: 'explaining', t: '[4]And risk monitoring. Check every risk again at each progress meeting.' },
+          { s: 'T', x: 'thinking', t: 'So if our best developer might leave, we pair her with others right now?' },
+          { s: 'C', x: 'happy', t: 'Correct, that is minimisation. [5]And the whole cycle repeats until the project ends.' },
+        ],
+      },
       points: [
         { k: 'Risk', t: 'Something that may go wrong and hurt the schedule, the quality of the software or the business.' },
         { k: 'Project risks', t: 'Affect the schedule or resources. Example: an experienced developer leaves.' },
@@ -512,6 +538,19 @@ const unit5: Unit = {
       title: 'Plan-driven development and the project plan',
       idea: 'Plan the whole project in detail at the start, write it in a project plan, and track progress against it.',
       importance: 3,
+      reel: {
+        scene: 'diagram',
+        recap: 'Constraints, milestones, schedule, work, monitor, replan. Know the seven plan sections.',
+        lines: [
+          { s: 'T', x: 'confused', t: 'Why plan everything before writing even one line of code?' },
+          { s: 'C', x: 'explaining', t: 'Big projects need a map. [1]First identify constraints and risks, like deadline, budget and staff.' },
+          { s: 'C', x: 'explaining', t: '[2]Then define milestones and deliverables. [3]Then build the project schedule.' },
+          { s: 'C', x: 'explaining', t: '[4]Now do the work, and monitor progress against the plan.' },
+          { s: 'T', x: 'thinking', t: 'And when things go wrong? Because they always do.' },
+          { s: 'C', x: 'explaining', t: '[5]Then you replan. The plan has sections: introduction, organization, risks, resources, work breakdown, schedule, and monitoring.' },
+          { s: 'T', x: 'happy', t: 'So our college ERP plan is a living map, not a dead file!' },
+        ],
+      },
       points: [
         { k: 'Plan-driven development', t: 'The development process is planned in detail at the start; the plan is used to manage the project.' },
         { k: 'For and against', t: 'For: good for large projects, organizational issues and staff planning are handled early. Against: many early decisions are changed later, causing rework.' },
@@ -557,6 +596,19 @@ const unit5: Unit = {
       title: 'Project scheduling',
       idea: 'Split the project into tasks, estimate their time, find their order and show it as an activity network and a bar chart.',
       importance: 3,
+      reel: {
+        scene: 'diagram',
+        recap: 'Activity network gives order and the critical path, the longest path. Bar chart gives time.',
+        lines: [
+          { s: 'T', x: 'confused', t: 'Four tasks, eighteen days. How do I know which task can never be late?' },
+          { s: 'C', x: 'explaining', t: '[1]Write each task with its time. Requirements five days, design ten, test plan four, testing three.' },
+          { s: 'C', x: 'explaining', t: '[2]Draw arrows for dependencies. Design and test plan both wait for requirements.' },
+          { s: 'C', x: 'explaining', t: '[3]The longest path is the critical path. Here, eighteen days. Delay it, and the whole project is late.' },
+          { s: 'C', x: 'explaining', t: '[4]For a bar chart, draw a time line. [5]Then one bar per task. The test plan has six days of slack.' },
+          { s: 'T', x: 'thinking', t: 'So for our exam portal, I watch the critical tasks like a hawk?' },
+          { s: 'C', x: 'happy', t: 'Yes. The network shows order, the bar chart shows time.' },
+        ],
+      },
       points: [
         { k: 'Project scheduling', t: 'Deciding how the work is split into separate tasks and when and how each task is done.' },
         { k: 'Task details', t: 'Each task has a duration (calendar days), an effort estimate (person-days), a deadline and a defined endpoint.' },
@@ -615,6 +667,19 @@ const unit5: Unit = {
       title: 'Estimation techniques and COCOMO II',
       idea: 'Estimate effort from experience or from a formula: Effort = A × Size^B × M. COCOMO II is the best-known formula model.',
       importance: 3,
+      reel: {
+        scene: 'diagram',
+        recap: 'Effort = A × Size^B × M. COCOMO II: application composition, early design, reuse, post-architecture.',
+        lines: [
+          { s: 'T', x: 'confused', t: 'How do companies guess the cost of software before it even exists?' },
+          { s: 'C', x: 'explaining', t: '[1]Two estimation techniques. [2]Experience-based, using expert judgement, or algorithmic cost modeling, using a formula.' },
+          { s: 'C', x: 'explaining', t: '[3]The formula. Effort equals A, times size to the power B, times M.' },
+          { s: 'T', x: 'thinking', t: 'Why a power? Double the code, double the effort, no?' },
+          { s: 'C', x: 'explaining', t: 'No. Big projects need extra effort to coordinate, so B is above one. M multiplies in team and product factors.' },
+          { s: 'C', x: 'explaining', t: '[4]COCOMO two has four submodels: application composition, early design, reuse, and post-architecture.' },
+          { s: 'C', x: 'happy', t: '[5]In early design, A is two point nine four, and B is between one point one and one point two four.' },
+        ],
+      },
       points: [
         { k: 'Two techniques', t: 'Experience-based estimation (expert judgement from past projects) and algorithmic cost modeling (a formula using project attributes).' },
         { k: 'Estimation uncertainty', t: 'Early estimates are very rough: at the start they may be about 4 times too high or 4 times too low; accuracy improves as the project goes on.' },
@@ -694,6 +759,19 @@ const unit5: Unit = {
       title: 'Software quality and quality management',
       idea: 'Quality means fitness for purpose. A quality team sets standards, makes a quality plan and checks every deliverable.',
       importance: 3,
+      reel: {
+        scene: 'diagram',
+        recap: 'Quality = fitness for purpose. Independent team, standards, quality plan, review reports.',
+        lines: [
+          { s: 'T', x: 'happy', t: 'Our UPI app has no bugs. So it is quality software, right?' },
+          { s: 'C', x: 'thinking', t: 'Not enough. Quality means fit for purpose. [1]The development process makes deliverables, one after another.' },
+          { s: 'C', x: 'explaining', t: '[2]Each stage produces something: requirements, design, code, tests.' },
+          { s: 'C', x: 'explaining', t: '[3]A separate quality management team checks every deliverable, free from schedule pressure.' },
+          { s: 'C', x: 'explaining', t: '[4]It uses standards and procedures, writes a quality plan, and gives quality review reports.' },
+          { s: 'T', x: 'thinking', t: 'So for UPI, the quality plan puts security and reliability first?' },
+          { s: 'C', x: 'happy', t: 'Yes. Quality attributes conflict, so the plan picks the most important ones.' },
+        ],
+      },
       points: [
         { k: 'Quality management', t: 'Makes sure the required level of quality is reached in the software product.' },
         { k: 'Organization level', t: 'Set up a framework of processes and standards for building high-quality software.' },
@@ -795,6 +873,19 @@ const unit5: Unit = {
       title: 'Reviews and inspections',
       idea: 'A group of people reads the work (documents or code) to find problems before testing. Inspections use a checklist of common faults.',
       importance: 3,
+      reel: {
+        scene: 'diagram',
+        recap: 'Pre-review, review meeting, post-review. Inspection checklist: data, control, I/O, interface, storage, exception.',
+        lines: [
+          { s: 'T', x: 'confused', t: 'Can we really find bugs without even running the code?' },
+          { s: 'C', x: 'explaining', t: 'Yes, with reviews. [1]Before the meeting, plan the review and send the documents to read.' },
+          { s: 'C', x: 'explaining', t: '[2]In the review meeting, the author walks the team through it, and problems are noted.' },
+          { s: 'C', x: 'explaining', t: '[3]After the review, fix the problems and check the fixes.' },
+          { s: 'T', x: 'thinking', t: 'And what are inspections?' },
+          { s: 'C', x: 'explaining', t: '[4]Inspections read code line by line with a checklist: data, control, input output, interface, storage, and exception faults.' },
+          { s: 'C', x: 'happy', t: 'In a hospital booking module, one catches a loop that never ends. No test needed!' },
+        ],
+      },
       points: [
         { k: 'Reviews', t: 'Quality assurance activity: people check documents, designs, code and test plans to find problems and check progress.' },
         { k: 'Pre-review activities', t: 'Plan the review, choose the team, set the date and send documents for individual reading.' },
