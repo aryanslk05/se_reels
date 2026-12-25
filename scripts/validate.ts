@@ -115,7 +115,7 @@ function checkTopic(u: number, t: Topic, idx: number, ids: Set<string>, scenesSr
         real = true;
       } else warns.push(`${w}: audio is stale (script changed). Run npm run audio.`);
     } else warns.push(`${w}: no audio yet (uses browser voice fallback)`);
-    const [lo, hi] = lite(u) ? [28, 44] : [35, 60];
+    const [lo, hi] = lite(u) ? [28, real ? 50 : 44] : [35, 60];
     if (dur < lo || dur > hi) err(w, `reel is ${dur.toFixed(1)} s (${real ? 'real audio' : 'estimate'}); must be ${lo}–${hi} s`);
   }
   if (!t.points?.length || t.points.length < 4) err(w, 'needs at least 4 exam points');

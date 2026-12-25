@@ -277,7 +277,7 @@ const unit3: Unit = {
           { s: 'C', x: 'explaining', t: '[2]then architectural design picks the main components and how they connect. [3]Only then comes detailed design.' },
           { s: 'T', x: 'thinking', t: 'So who decides how the parts are arranged?' },
           { s: 'C', x: 'explaining', t: '[4]Non-functional requirements. Performance wants big components, security wants layers, safety wants one safe place.' },
-          { s: 'C', x: 'explaining', t: '[5]Availability wants spare components. Maintainability wants small, simple ones.' },
+          { s: 'C', x: 'explaining', t: '[5]Availability wants spares. Maintainability wants small parts.' },
           { s: 'T', x: 'shocked', t: 'But big and small components fight each other!' },
           { s: 'C', x: 'happy', t: 'Exactly. The architect balances them.' },
         ],
