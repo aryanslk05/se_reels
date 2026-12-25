@@ -35,9 +35,11 @@ export function TopicPage({ id }: { id: string }) {
           {p.seen[t.id] && <span class="tag">Reel watched</span>}
         </div>
         <p class="idea">{t.idea}</p>
-        <a class="btn primary block" href={`#/reel/${n}/${index}`}>
-          <Play size={20} fill="currentColor" /> Watch the reel
-        </a>
+        {t.reel && (
+          <a class="btn primary block" href={`#/reel/${n}/${index}`}>
+            <Play size={20} fill="currentColor" /> Watch the reel
+          </a>
+        )}
 
         <h2 class="section-title">Exam points</h2>
         <ul class="points">
@@ -66,32 +68,46 @@ export function TopicPage({ id }: { id: string }) {
           <p>{t.mistake}</p>
         </div>
 
-        <h2 class="section-title">Exam questions</h2>
-        <div class="list">
-          {t.questions.map((q) => (
-            <QuestionItem key={q.id} q={q} unit={n} />
-          ))}
-        </div>
+        {t.questions.length > 0 && (
+          <>
+            <h2 class="section-title">Exam questions</h2>
+            <div class="list">
+              {t.questions.map((q) => (
+                <QuestionItem key={q.id} q={q} unit={n} />
+              ))}
+            </div>
+          </>
+        )}
 
-        <h2 class="section-title">Flashcards</h2>
-        <div class="list">
-          {t.cards.map((c) => (
-            <details key={c.front} class="card fc-mini">
-              <summary>
-                <b>{c.front}</b>
-              </summary>
-              <p>{c.back}</p>
-            </details>
-          ))}
-        </div>
-        <div class="row">
-          <a class="btn grow" href={`#/quiz/${n}?t=${t.id}`}>
-            Quiz this topic
-          </a>
-          <a class="btn grow" href={`#/cards/${n}`}>
-            Flashcards
-          </a>
-        </div>
+        {t.cards.length > 0 && (
+          <>
+            <h2 class="section-title">Flashcards</h2>
+            <div class="list">
+              {t.cards.map((c) => (
+                <details key={c.front} class="card fc-mini">
+                  <summary>
+                    <b>{c.front}</b>
+                  </summary>
+                  <p>{c.back}</p>
+                </details>
+              ))}
+            </div>
+          </>
+        )}
+        {(t.quiz.length > 0 || t.cards.length > 0) && (
+          <div class="row">
+            {t.quiz.length > 0 && (
+              <a class="btn grow" href={`#/quiz/${n}?t=${t.id}`}>
+                Quiz this topic
+              </a>
+            )}
+            {t.cards.length > 0 && (
+              <a class="btn grow" href={`#/cards/${n}`}>
+                Flashcards
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </main>
   );

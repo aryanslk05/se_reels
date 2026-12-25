@@ -16,6 +16,7 @@ for (const u of ready) {
     continue;
   }
   unit.topics.forEach((t, i) => {
+    if (!t.reel?.lines?.length) return; // speed mode: not every topic has a reel
     out.push({
       unit: u,
       reel: i + 1,

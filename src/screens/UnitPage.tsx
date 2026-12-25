@@ -18,8 +18,9 @@ export function UnitPage({ n }: { n: number }) {
   if (!meta?.ready) return <NotReady />;
   if (error) return <main class="page"><Failed retry={retry} /></main>;
   if (!unit) return <Loading />;
-  const seen = unit.topics.filter((t) => p.seen[t.id]).length;
-  const nextIdx = Math.max(0, unit.topics.findIndex((t) => !p.seen[t.id]));
+  const rt = unit.topics.filter((t) => t.reel);
+  const seen = rt.filter((t) => p.seen[t.id]).length;
+  const nextIdx = Math.max(0, unit.topics.findIndex((t) => t.reel && !p.seen[t.id]), unit.topics.findIndex((t) => t.reel));
   const saveOffline = async () => {
     if (!swActive()) return toast('Offline saving needs the installed or published app');
     setSaving('Saving…');
@@ -32,19 +33,25 @@ export function UnitPage({ n }: { n: number }) {
     <main class="page">
       <TopBar title={`Unit ${n}`} sub={meta.short} />
       <section class="unit-hero">
-        <Ring value={seen / unit.topics.length} size={76} stroke={8}>
+        <Ring value={rt.length ? seen / rt.length : 0} size={76} stroke={8}>
           <b>
-            {seen}/{unit.topics.length}
+            {rt.length ? `${seen}/${rt.length}` : unit.topics.length}
           </b>
         </Ring>
         <div class="grow">
           <h1 class="unit-h1">{unit.title}</h1>
-          <p class="muted small">{unit.topics.length} topics · one reel each</p>
+          <p class="muted small">{unit.topics.length} topics{rt.length ? ` · ${rt.length} reels` : ''}</p>
         </div>
       </section>
-      <a class="btn primary block" href={`#/reel/${n}/${nextIdx}`}>
-        <Play size={20} fill="currentColor" /> {seen ? 'Continue reels' : 'Play reels'}
-      </a>
+      {rt.length > 0 ? (
+        <a class="btn primary block" href={`#/reel/${n}/${nextIdx}`}>
+          <Play size={20} fill="currentColor" /> {seen ? 'Continue reels' : 'Play reels'}
+        </a>
+      ) : (
+        <a class="btn primary block" href={`#/cheat/${n}`}>
+          Open the cheat sheet
+        </a>
+      )}
       <div class="quick-links">
         <a class="ql press" href={`#/map/${n}`}>
           <Network aria-hidden="true" />
@@ -76,9 +83,11 @@ export function UnitPage({ n }: { n: number }) {
                 <Stars n={t.importance} />
               </span>
             </a>
-            <a class="icon-btn play-mini" href={`#/reel/${n}/${i}`} aria-label={`Play reel: ${t.title}`}>
-              <Clapperboard size={20} />
-            </a>
+            {t.reel && (
+              <a class="icon-btn play-mini" href={`#/reel/${n}/${i}`} aria-label={`Play reel: ${t.title}`}>
+                <Clapperboard size={20} />
+              </a>
+            )}
           </li>
         ))}
       </ol>

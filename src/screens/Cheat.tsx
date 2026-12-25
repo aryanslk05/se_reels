@@ -63,7 +63,7 @@ export function CheatSheet({ n }: { n: number }) {
               </h3>
               <p class="cheat-idea">{t.idea}</p>
               <ul>
-                {t.points.slice(0, 4).map((p) => (
+                {t.points.map((p) => (
                   <li key={p.k}>
                     <b>{p.k}:</b> {p.t}
                   </li>

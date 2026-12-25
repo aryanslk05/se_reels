@@ -21,7 +21,7 @@ export function Practice() {
         <Target size={22} aria-hidden="true" /> Quick quiz
       </h2>
       <div class="chips">
-        {ready.map((u) => (
+        {ready.filter((u) => units?.find((x) => x.n === u.n)?.topics.some((t) => t.quiz.length)).map((u) => (
           <a key={u.n} class="chip" href={`#/quiz/${u.n}`} style={unitStyle(u.n)}>
             Unit {u.n}
           </a>

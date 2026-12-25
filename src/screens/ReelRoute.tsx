@@ -10,7 +10,7 @@ export function ReelRoute({ n, i, list }: { n: number; i: number; list: string |
   const { data: unit, error, retry } = useUnit(n);
   const order = useMemo(() => {
     if (!unit) return [];
-    const all = unit.topics.map((_, k) => k);
+    const all = unit.topics.map((_, k) => k).filter((k) => unit.topics[k].reel?.lines?.length);
     if (list === 'saved') {
       const s = all.filter((k) => get().saved.includes(unit.topics[k].id));
       return s.length ? s : all;
@@ -19,7 +19,8 @@ export function ReelRoute({ n, i, list }: { n: number; i: number; list: string |
   }, [unit, list]);
   if (error) return <main class="page"><Failed retry={retry} /></main>;
   if (!unit) return <Loading />;
-  const start = Math.max(0, order.indexOf(Math.min(i, unit.topics.length - 1)));
+  if (!order.length) return <main class="page"><p class="muted">No reels in this unit yet. Use the topic pages and cheat sheet.</p><a class="btn" href={`#/unit/${n}`}>Back to the unit</a></main>;
+  const start = Math.max(0, order.indexOf(i));
   const exit = () => back(`#/unit/${n}`);
   // keep the URL in step with the reel, so refresh and back work
   const onIndex = (pos: number) => {

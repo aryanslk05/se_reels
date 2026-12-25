@@ -74,9 +74,11 @@ export function MindMapScreen({ which }: { which: string }) {
               ))}
             </ul>
             <div class="sheet-actions">
-              <a class="btn primary" href={`#/reel/${info.unit.n}/${info.index}`}>
-                <Clapperboard size={18} /> Reel
-              </a>
+              {info.topic.reel && (
+                <a class="btn primary" href={`#/reel/${info.unit.n}/${info.index}`}>
+                  <Clapperboard size={18} /> Reel
+                </a>
+              )}
               <a class="btn" href={`#/topic/${info.topic.id}`}>
                 <FileText size={18} /> Questions
               </a>

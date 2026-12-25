@@ -26,8 +26,8 @@ export function buildPlan(units: Unit[], p: Progress, budget: number): PlanItem[
   const reel = (x: (typeof topics)[number]): PlanItem => ({
     kind: 'reel',
     label: x.t.title,
-    sub: `Reel + quick check · Unit ${x.u.n}`,
-    href: `#/reel/${x.u.n}/${x.i}`,
+    sub: x.t.reel ? `Reel + quick check · Unit ${x.u.n}` : `Exam points + diagram · Unit ${x.u.n}`,
+    href: x.t.reel ? `#/reel/${x.u.n}/${x.i}` : `#/topic/${x.t.id}`,
     min: 2,
     done: !!p.seen[x.t.id],
   });

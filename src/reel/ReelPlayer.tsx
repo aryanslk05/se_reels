@@ -9,7 +9,7 @@ import type { Scene } from './sceneKit';
 import { loadTiming, reelHasAudio } from '../offline';
 import { get, markSeen, recordQuiz, setLast, setSetting, toggleSaved, useProgress } from '../store';
 import { seededOrder, toast } from '../components/ui';
-import { HowToDraw } from '../components/Diagram';
+import { DiagramSvg, HowToDraw } from '../components/Diagram';
 import { GameStrip } from './GameStrip';
 
 const sceneModules = import.meta.glob<{ scenes: Record<string, Scene> }>('./scenes/u*.tsx');
@@ -19,6 +19,13 @@ export function loadScenes(unit: number) {
 }
 
 const SPEEDS = [0.8, 1, 1.25, 1.5];
+
+type ReelTopic = Topic & { reel: NonNullable<Topic['reel']> };
+/** Scene for a topic: its own animated scene, or (speed-mode units) its diagram drawn step by step. */
+function sceneOf(t: Topic, scenes: Record<string, Scene> | null): Scene | undefined {
+  if (t.reel?.scene === 'diagram') return ({ step }) => <DiagramSvg d={t.diagram} upto={Math.min(step, t.diagram.steps.length)} />;
+  return t.reel ? scenes?.[t.reel.scene] : undefined;
+}
 const POS_KEY = 'reel-pos';
 
 /** Break a line into caption chunks of up to 6 words, preferring breaks after punctuation. */
@@ -72,7 +79,7 @@ export function ReelPlayer({ unit, order, start, onExit, onIndex }: Props) {
   const charC = useRef<HTMLDivElement>(null);
   const busy = useRef(false); // a swipe animation is running
 
-  const topic = unit.topics[order[pos]];
+  const topic = unit.topics[order[pos]] as ReelTopic;
   const next = pos + 1 < order.length ? unit.topics[order[pos + 1]] : null;
   const prev = pos > 0 ? unit.topics[order[pos - 1]] : null;
   const lines = useMemo(() => topic.reel.lines.map((l) => parseLine(l.t)), [topic]);
@@ -170,7 +177,7 @@ export function ReelPlayer({ unit, order, start, onExit, onIndex }: Props) {
       } catch {
         /* ignore */
       }
-      setPhase('quiz');
+      setPhase(topic.quiz.length ? 'quiz' : 'points');
     }
   }, [es?.ended]);
 
@@ -190,7 +197,7 @@ export function ReelPlayer({ unit, order, start, onExit, onIndex }: Props) {
     if (target < 0 || target >= order.length) {
       if (dir === 1 && phase === 'play') {
         engine.current?.pause();
-        setPhase('quiz');
+        setPhase(topic.quiz.length ? 'quiz' : 'points');
       }
       snapBack();
       return;
@@ -310,7 +317,7 @@ export function ReelPlayer({ unit, order, start, onExit, onIndex }: Props) {
   });
 
   /* ---------- render ---------- */
-  const SceneC = scenes?.[topic.reel.scene];
+  const SceneC = useMemo(() => sceneOf(topic, scenes), [topic, scenes]);
   const step = es?.step ?? 1;
   const li = es?.line ?? -1;
   const line = li >= 0 ? topic.reel.lines[li] : null;
@@ -334,7 +341,7 @@ export function ReelPlayer({ unit, order, start, onExit, onIndex }: Props) {
           <div class="reel-track" ref={track}>
             {prev && (
               <div class="slide poster above" aria-hidden="true">
-                <Poster topic={prev} scene={scenes?.[prev.reel.scene]} />
+                <Poster topic={prev} scene={sceneOf(prev, scenes)} />
               </div>
             )}
             <div class="slide" aria-roledescription="reel" aria-label={topic.title}>
@@ -464,7 +471,7 @@ export function ReelPlayer({ unit, order, start, onExit, onIndex }: Props) {
             </div>
             {next && (
               <div class="slide poster below" aria-hidden="true">
-                <Poster topic={next} scene={scenes?.[next.reel.scene]} />
+                <Poster topic={next} scene={sceneOf(next, scenes)} />
               </div>
             )}
           </div>
@@ -570,7 +577,7 @@ function EndCard({ topic, phase, onAnswered, onNext, onReplay, hasNext }: { topi
             </div>
             <p>{topic.trick}</p>
           </div>
-          <p class="muted small">{topic.reel.recap}</p>
+          <p class="muted small">{topic.reel?.recap}</p>
           <div class="row">
             <button class="btn ghost" onClick={onReplay}>
               <RotateCcw size={18} /> Watch again

@@ -15,7 +15,7 @@ export const UNITS: UnitMeta[] = [
   { n: 1, title: 'Software process and agile', short: 'Process & Agile', color: '#F5A524', ink: '#1A1206', ready: true, load: () => import('./unit1').then((m) => m.default) },
   { n: 2, title: 'Requirements and system modeling', short: 'Requirements', color: '#2EC4A5', ink: '#04201A', ready: false, load: () => Promise.reject(new Error('Unit 2 is not ready')) },
   { n: 3, title: 'Architecture, design and implementation', short: 'Design', color: '#4D8DFF', ink: '#04122E', ready: false, load: () => Promise.reject(new Error('Unit 3 is not ready')) },
-  { n: 4, title: 'Testing and evolution', short: 'Testing', color: '#FF6B57', ink: '#2A0B05', ready: false, load: () => Promise.reject(new Error('Unit 4 is not ready')) },
+  { n: 4, title: 'Testing and evolution', short: 'Testing', color: '#FF6B57', ink: '#2A0B05', ready: true, load: () => import('./unit4').then((m) => m.default) },
   { n: 5, title: 'Project management and quality', short: 'Management', color: '#A3D44B', ink: '#14200A', ready: false, load: () => Promise.reject(new Error('Unit 5 is not ready')) },
 ];
 

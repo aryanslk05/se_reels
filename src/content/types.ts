@@ -87,8 +87,9 @@ export interface Topic {
   title: string;
   idea: string; // one line
   importance: Importance;
-  reel: {
-    scene: string; // scene component key in src/reel/scenes/uN.tsx
+  /** Optional for units 2–5 (speed mode): only the most important topics get a reel. */
+  reel?: {
+    scene: string; // scene key in src/reel/scenes/uN.tsx, or 'diagram' = build the topic diagram step by step
     lines: ReelLine[];
     recap: string; // one-line recap shown at the end
   };
@@ -96,9 +97,9 @@ export interface Topic {
   diagram: Diagram;
   trick: string; // memory trick
   mistake: string; // common mistake
-  quiz: QuizQ[]; // exactly 3
-  cards: Flashcard[]; // exactly 3
-  questions: ExamQuestion[]; // at least 1
+  quiz: QuizQ[]; // exactly 3 (unit 1); 0 or 3 elsewhere
+  cards: Flashcard[]; // exactly 3 (unit 1); 0 or 3 elsewhere
+  questions: ExamQuestion[]; // unit 1: at least 1; elsewhere may be empty
 }
 
 export interface Unit {

@@ -129,8 +129,9 @@ export function Home() {
         <div class="units-grid">
           {readyUnits().map((m) => {
             const u = units?.find((x) => x.n === m.n);
-            const total = u?.topics.length || 1;
-            const seen = u ? u.topics.filter((t) => p.seen[t.id]).length : 0;
+            const rt = u ? u.topics.filter((t) => t.reel) : [];
+            const total = rt.length || 1;
+            const seen = rt.filter((t) => p.seen[t.id]).length;
             return (
               <a key={m.n} class="unit-card press" href={`#/unit/${m.n}`} style={unitStyle(m.n)}>
                 <Ring value={seen / total} size={64} stroke={7}>
@@ -140,7 +141,7 @@ export function Home() {
                   <span class="eyebrow unit-eyebrow">Unit {m.n}</span>
                   <b class="unit-title">{m.title}</b>
                   <span class="muted small">
-                    {seen} of {u ? total : '…'} reels watched
+                    {!u ? '…' : rt.length ? `${seen} of ${total} reels watched` : `${u.topics.length} topics · notes and answers`}
                   </span>
                 </span>
                 <ChevronRight aria-hidden="true" />

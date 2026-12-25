@@ -14,6 +14,7 @@ export function ReelsHub() {
       <p class="muted">One idea per reel, under a minute each. Swipe up for the next one.</p>
       {readyUnits().map((m) => {
         const u = units.find((x) => x.n === m.n)!;
+        if (!u.topics.some((t) => t.reel)) return null;
         const saved = u.topics.map((t, i) => ({ t, i })).filter((x) => p.saved.includes(x.t.id));
         return (
           <section key={m.n} style={unitStyle(m.n)} aria-labelledby={`ru${m.n}`}>
@@ -21,7 +22,7 @@ export function ReelsHub() {
               <h2 id={`ru${m.n}`}>
                 Unit {m.n}: {m.short}
               </h2>
-              <a class="btn primary" href={`#/reel/${m.n}/${Math.max(0, u.topics.findIndex((t) => !p.seen[t.id]))}`}>
+              <a class="btn primary" href={`#/reel/${m.n}/${Math.max(u.topics.findIndex((t) => t.reel), u.topics.findIndex((t) => t.reel && !p.seen[t.id]))}`}>
                 <Play size={18} fill="currentColor" /> Play
               </a>
             </div>
@@ -35,7 +36,7 @@ export function ReelsHub() {
               </a>
             )}
             <ol class="reel-grid">
-              {u.topics.map((t, i) => (
+              {u.topics.map((t, i) => t.reel && (
                 <li key={t.id}>
                   <a class="reel-tile press" href={`#/reel/${m.n}/${i}`}>
                     <span class="reel-tile-n">{String(i + 1).padStart(2, '0')}</span>

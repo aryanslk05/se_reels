@@ -7,7 +7,12 @@ import type { Diagram, ExamQuestion, Topic, Unit } from '../src/content/types.ts
 
 // Which units are marked ready in src/content/units.ts (read as text: that file uses Vite dynamic imports)
 const unitsSrc = readFileSync('src/content/units.ts', 'utf8');
-const ready = [...unitsSrc.matchAll(/\{ n: (\d), [^\n]*ready: (true|false)/g)].filter((m) => m[2] === 'true').map((m) => Number(m[1]));
+const readyMarked = [...unitsSrc.matchAll(/\{ n: (\d), [^\n]*ready: (true|false)/g)].filter((m) => m[2] === 'true').map((m) => Number(m[1]));
+// `--unit N` checks one unit even if it is not marked ready yet
+const argU = process.argv.indexOf('--unit');
+const ready = argU > 0 ? [Number(process.argv[argU + 1])] : readyMarked;
+// Unit 1 is the full format. Units 2-5 use speed mode: reels on 6-8 key topics, quiz/cards optional.
+const lite = (u: number) => u !== 1;
 
 const errors: string[] = [];
 const warns: string[] = [];
@@ -26,6 +31,14 @@ function checkDiagram(where: string, d: Diagram | undefined) {
     const pts: [number, number][] =
       i.k === 'arrow' ? [i.from, i.to, ...(i.via || [])] : i.k === 'lifeline' ? [[i.x, i.y1], [i.x, i.y2]] : i.k === 'loop' ? [[i.cx, i.cy]] : [[i.x, i.y]];
     if ('w' in i) pts.push([i.x + i.w, i.y + i.h]);
+    if ((i.k === 'box' || i.k === 'oval') && i.label) {
+      // 13 px text is about 6.2 px per character (measured); keep labels inside their shape
+      const lines = i.label.split('\n');
+      const flat = i.label.replace(/\n/g, ' ');
+      const need = Math.max(...lines.map((l) => l.length)) * 6.2 + (i.k === 'oval' ? 20 : 6);
+      if (need > i.w + 4) err(where, `label "${flat}" is too wide for its ${i.w}px ${i.k} (needs ~${Math.ceil(need)}px; widen it or split it with \n)`);
+      if (lines.length * 15 + 6 > i.h + 2) err(where, `label "${flat}" has ${lines.length} lines; the ${i.k} needs height >= ${lines.length * 15 + 6}`);
+    }
     for (const [x, y] of pts) if (x < 0 || y < 0 || x > d.w || y > d.h) err(where, `diagram item "${'label' in i ? i.label : i.k}" goes outside ${d.w}x${d.h}`);
   }
 }
@@ -67,8 +80,9 @@ function checkTopic(u: number, t: Topic, idx: number, ids: Set<string>, scenesSr
   if (!t.id.startsWith(`u${u}-`)) err(w, `id must start with u${u}-`);
   if (![1, 2, 3].includes(t.importance)) err(w, 'importance must be 1, 2 or 3');
   // reel
-  if (!t.reel?.lines?.length) err(w, 'reel script missing');
-  else {
+  if (!t.reel?.lines?.length) {
+    if (!lite(u)) err(w, 'reel script missing');
+  } else {
     if (!nonEmpty(t.reel.recap)) err(w, 'reel recap missing');
     if (!nonEmpty(t.reel.scene)) err(w, 'reel scene missing');
     else if (!new RegExp(`\\b${t.reel.scene}\\s*:`).test(scenesSrc)) err(w, `scene "${t.reel.scene}" not found in src/reel/scenes/u${u}.tsx`);
@@ -87,7 +101,9 @@ function checkTopic(u: number, t: Topic, idx: number, ids: Set<string>, scenesSr
       }
     }
     if (!hasT || !hasC) err(w, 'reel needs both Toasty and Chai Sir');
-    if (last < 5) err(w, `reel has only ${last} scene steps; the picture must change every 2–3 s`);
+    const minSteps = t.reel.scene === 'diagram' ? Math.min(3, t.diagram?.steps.length || 3) : 5;
+    if (last < minSteps) err(w, `reel has only ${last} scene steps; the picture must change every 2–3 s`);
+    if (t.reel.scene === 'diagram' && t.diagram && last > t.diagram.steps.length) err(w, `reel cues go to step ${last} but the diagram has ${t.diagram.steps.length} steps`);
     // duration: real audio if it exists and matches, else estimate
     const jsonPath = `public/${audioPath(u, idx)}.json`;
     let dur = estimateTiming(t.reel.lines).dur;
@@ -99,21 +115,22 @@ function checkTopic(u: number, t: Topic, idx: number, ids: Set<string>, scenesSr
         real = true;
       } else warns.push(`${w}: audio is stale (script changed). Run npm run audio.`);
     } else warns.push(`${w}: no audio yet (uses browser voice fallback)`);
-    if (dur < 35 || dur > 60) err(w, `reel is ${dur.toFixed(1)} s (${real ? 'real audio' : 'estimate'}); must be 35–60 s`);
+    const [lo, hi] = lite(u) ? [28, 44] : [35, 60];
+    if (dur < lo || dur > hi) err(w, `reel is ${dur.toFixed(1)} s (${real ? 'real audio' : 'estimate'}); must be ${lo}–${hi} s`);
   }
   if (!t.points?.length || t.points.length < 4) err(w, 'needs at least 4 exam points');
   for (const p of t.points || []) if (!nonEmpty(p.k) || !nonEmpty(p.t)) err(w, 'empty exam point');
   checkDiagram(w, t.diagram);
-  if (t.quiz?.length !== 3) err(w, 'needs exactly 3 quiz questions');
+  if (t.quiz?.length !== 3 && !(lite(u) && t.quiz?.length === 0)) err(w, 'needs exactly 3 quiz questions');
   for (const q of t.quiz || []) {
     if (!nonEmpty(q.q) || !nonEmpty(q.why)) err(w, 'quiz question or explanation missing');
     if (q.options.length < 3 || q.options.length > 4) err(w, 'quiz needs 3–4 options');
     if (!(q.a >= 0 && q.a < q.options.length)) err(w, `quiz answer index out of range: "${q.q}"`);
     if (new Set(q.options).size !== q.options.length) err(w, 'duplicate quiz options');
   }
-  if (t.cards?.length !== 3) err(w, 'needs exactly 3 flashcards');
+  if (t.cards?.length !== 3 && !(lite(u) && t.cards?.length === 0)) err(w, 'needs exactly 3 flashcards');
   for (const c of t.cards || []) if (!nonEmpty(c.front) || !nonEmpty(c.back)) err(w, 'empty flashcard');
-  if (!t.questions?.length) err(w, 'needs at least one exam question');
+  if (!t.questions?.length && !lite(u)) err(w, 'needs at least one exam question');
   for (const q of t.questions || []) checkQuestion(`${w} ${q.id}`, q, ids);
 }
 
@@ -126,7 +143,7 @@ for (const u of ready) {
   }
   const scenesFile = `src/reel/scenes/u${u}.tsx`;
   const scenesSrc = existsSync(scenesFile) ? readFileSync(scenesFile, 'utf8') : '';
-  if (!scenesSrc) err(`Unit ${u}`, `${scenesFile} missing`);
+  if (!scenesSrc && !lite(u)) err(`Unit ${u}`, `${scenesFile} missing`);
   const unit = (await import('../' + file)).default as Unit;
   const want = SYLLABUS[u];
   const got = unit.topics.map((t) => t.syllabus);
@@ -134,7 +151,13 @@ for (const u of ready) {
     if (got[i] !== s) err(`Unit ${u}`, `syllabus topic ${i + 1} should be "${s}" but is "${got[i] ?? 'MISSING'}"`);
   });
   if (got.length !== want.length) err(`Unit ${u}`, `has ${got.length} topics, syllabus has ${want.length}`);
-  if (unit.topics.length < 8 || unit.topics.length > 15) err(`Unit ${u}`, 'must have 8–15 reels');
+  const reels = unit.topics.filter((t) => t.reel?.lines?.length).length;
+  if (!lite(u) && (reels < 8 || reels > 15)) err(`Unit ${u}`, 'must have 8–15 reels');
+  if (lite(u) && reels > 0 && (reels < 6 || reels > 8)) warns.push(`Unit ${u}: has ${reels} reels; aim for 6–8`);
+  if (lite(u)) {
+    const likely = unit.topics.flatMap((t) => t.questions).filter((q) => q.tag === 'likely').length;
+    if (likely < 5) err(`Unit ${u}`, `needs at least 5 "likely" questions with model answers, has ${likely}`);
+  }
   const topicIds = new Set<string>();
   unit.topics.forEach((t, i) => {
     if (topicIds.has(t.id)) err(`Unit ${u}`, `duplicate topic id ${t.id}`);
