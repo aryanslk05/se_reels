@@ -1,0 +1,583 @@
+/* ---------- reel screen ---------- */
+.reel-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--bg);
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+.reel-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.reel-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--bg);
+}
+.reel-track {
+  position: relative;
+  height: 100%;
+  will-change: transform;
+}
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--safe-t);
+  background: var(--bg);
+}
+.slide.above {
+  top: -100%;
+  bottom: 100%;
+}
+.slide.below {
+  top: 100%;
+  bottom: -100%;
+}
+.poster-in {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  opacity: 0.85;
+}
+.reel-top {
+  padding: 8px 8px 4px;
+  flex: none;
+}
+.reel-segs {
+  display: flex;
+  gap: 3px;
+  padding: 0 6px 6px;
+}
+.reel-segs i {
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.reel-segs i.done {
+  background: var(--muted);
+}
+.reel-segs i.now {
+  background: var(--u);
+}
+.reel-title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.reel-title b {
+  font-family: var(--font-display);
+  font-size: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.reel-title .eyebrow {
+  font-size: 11.5px;
+}
+.reel-scene {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0 8px;
+  border-radius: var(--r-l);
+  background: var(--u-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.scene-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  color: var(--text);
+}
+.reel-paused {
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  animation: fade 0.15s;
+}
+
+/* captions: their own band, never over the diagram or the faces */
+.reel-cap {
+  flex: none;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  text-align: center;
+}
+.cap {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 25px;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+.cap-who {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.cap .w {
+  color: color-mix(in srgb, var(--text) 55%, transparent);
+  border-radius: 6px;
+  transition: color 0.08s;
+}
+.cap .w.past {
+  color: var(--text);
+}
+.cap .w.now {
+  color: var(--u-ink);
+  background: var(--u);
+  box-shadow: 0 0 0 3px var(--u);
+}
+
+/* characters */
+.reel-chars {
+  flex: none;
+  height: 112px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 18px;
+}
+.char-wrap {
+  width: 96px;
+  height: 108px;
+  --m: 0;
+}
+.char {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 0.25s var(--ease), opacity 0.25s;
+  transform-origin: 50% 100%;
+  opacity: 0.78;
+}
+.char.active {
+  opacity: 1;
+  transform: scale(1.08);
+}
+.char.active .char-body {
+  animation: talkbob 0.9s ease-in-out infinite alternate;
+}
+.char-body {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+@keyframes talkbob {
+  to {
+    transform: translateY(-3px) rotate(1.5deg);
+  }
+}
+.mouth-open {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(calc(0.6 + var(--m) * 0.5), var(--m));
+}
+.mouth-closed {
+  opacity: calc(1 - var(--m) * 5);
+}
+.eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.6s infinite;
+}
+.chai .eyes {
+  animation-duration: 5.3s;
+  animation-delay: 1.7s;
+}
+@keyframes blink {
+  0%,
+  95%,
+  100% {
+    transform: none;
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+.steam path {
+  animation: steam 2.6s ease-in-out infinite;
+}
+.steam path:nth-child(2) {
+  animation-delay: 0.8s;
+}
+.steam path:nth-child(3) {
+  animation-delay: 1.6s;
+}
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.char-mark {
+  animation: pop 0.3s var(--ease);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+.game-strip {
+  flex: 1;
+  height: 46px;
+  margin: 0 8px 6px;
+  min-width: 0;
+}
+
+/* controls */
+.reel-ctl {
+  flex: none;
+  padding: 2px 8px calc(6px + var(--safe-b));
+}
+.seek {
+  position: relative;
+  height: 44px;
+  display: flex;
+  align-items: center;
+}
+.seek-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--line);
+  overflow: hidden;
+}
+.seek-fill {
+  height: 100%;
+  background: var(--u);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.seek input {
+  position: relative;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+.seek input::-webkit-slider-runnable-track {
+  background: transparent;
+  height: 44px;
+}
+.seek input::-moz-range-track {
+  background: transparent;
+}
+.seek input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 14px;
+  border-radius: 50%;
+  background: var(--text);
+}
+.seek input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--text);
+}
+.clock {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 78px;
+  text-align: right;
+}
+.reel-toggles {
+  justify-content: space-between;
+  gap: 4px;
+}
+.tbtn {
+  min-width: 52px;
+  min-height: 44px;
+  border-radius: 12px;
+  display: inline-grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 15px;
+  background: var(--surface);
+  color: var(--text);
+}
+.tbtn[aria-pressed='false'] {
+  color: var(--muted);
+  background: transparent;
+}
+
+/* end card: quick question, then exam points */
+.reel-end {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--safe-t) + 64px);
+  bottom: 0;
+  overflow-y: auto;
+  background: var(--bg);
+  padding: 12px 16px calc(24px + var(--safe-b));
+  animation: up 0.25s var(--ease);
+  touch-action: pan-y;
+  user-select: text;
+}
+.reel-start {
+  position: absolute;
+  inset: calc(var(--safe-t) + 64px) 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  font-size: 20px;
+  z-index: 3;
+}
+.reel-start-btn {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--u);
+  color: var(--u-ink);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    transform: scale(1.06);
+  }
+}
+.reel-side,
+.desk-only {
+  display: none;
+}
+
+/* desktop: phone-sized frame + exam points beside it */
+@media (min-width: 1024px) {
+  .reel-screen {
+    align-items: center;
+    gap: 40px;
+    padding: 20px;
+  }
+  .reel-wrap {
+    width: 410px;
+    height: min(880px, calc(100dvh - 40px));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .reel-frame {
+    border-radius: 30px;
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 80px rgb(0 0 0 / 0.35);
+  }
+  .desk-only {
+    display: inline-grid;
+  }
+  .reel-nav {
+    position: absolute;
+    right: -64px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .reel-nav.up {
+    top: calc(50% - 56px);
+  }
+  .reel-nav.down {
+    top: calc(50% + 8px);
+  }
+  .reel-nav:disabled {
+    opacity: 0.35;
+  }
+  .reel-side {
+    display: block;
+    width: 440px;
+    max-height: min(880px, calc(100dvh - 40px));
+    overflow-y: auto;
+    padding: 8px 8px 24px;
+    margin-left: 40px;
+  }
+  .reel-side > * + * {
+    margin-top: 14px;
+  }
+}
+
+/* ---------- scene kit ---------- */
+.sk {
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.55s var(--ease);
+}
+.sk-up {
+  transform: translateY(16px);
+}
+.sk-down {
+  transform: translateY(-16px);
+}
+.sk-left {
+  transform: translateX(-28px);
+}
+.sk-right {
+  transform: translateX(28px);
+}
+.sk-pop {
+  transform: scale(0.82);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.sk.on {
+  opacity: 1;
+  transform: none;
+}
+.cam {
+  transition: transform 0.9s var(--ease);
+}
+.mover {
+  transition: transform 0.7s var(--ease);
+}
+.flow {
+  animation: flow linear infinite;
+}
+@keyframes flow {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
+}
+.spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin linear infinite;
+}
+.orbit {
+  transform-box: view-box;
+  animation: spin 5s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.bob {
+  animation: bob ease-in-out infinite alternate;
+}
+@keyframes bob {
+  to {
+    transform: translateY(-6px);
+  }
+}
+.tilt {
+  transform-box: view-box;
+  animation: tilt 1s 0.6s var(--ease) both;
+}
+@keyframes tilt {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+.needle {
+  transform-box: view-box;
+  animation: needle 1.6s 0.3s var(--ease) both;
+}
+@keyframes needle {
+  from {
+    transform: rotate(-80deg);
+  }
+  to {
+    transform: rotate(78deg);
+  }
+}
+.slide-knob {
+  animation: knob 2.6s ease-in-out infinite alternate;
+}
+@keyframes knob {
+  from {
+    transform: translateX(-118px);
+  }
+  to {
+    transform: translateX(118px);
+  }
+}
+.tidy {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tidy 0.9s 0.7s var(--ease) both;
+}
+@keyframes tidy {
+  from {
+    transform: var(--from);
+  }
+  to {
+    transform: none;
+  }
+}
+.dot-in {
+  animation: fade 0.3s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow,
+  .spin,
+  .orbit,
+  .bob,
+  .slide-knob,
+  .char.active .char-body,
+  .steam path,
+  .reel-start-btn {
+    animation: none !important;
+  }
+  .flow {
+    opacity: 0;
+  }
+}

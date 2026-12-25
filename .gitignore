@@ -1,0 +1,12 @@
+node_modules
+dist
+/sources
+scripts/.audio-cache
+scripts/reels.json
+test-results
+shots
+*.log
+.DS_Store
+audio-review
+__pycache__
+*.pyc

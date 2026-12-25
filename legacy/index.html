@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SE Unit 2 in 15 reels</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0b0718;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;cursor:pointer;border:0}
+#app{position:relative;width:100%;max-width:460px;height:100vh;height:100dvh;margin:auto;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#game{position:absolute;left:0;bottom:0;width:100%;height:42%}
+#scene{position:absolute;top:0;left:0;right:0;height:58%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:74px 14px 48px}
+#emo{font-size:clamp(54px,12vh,96px);line-height:1.1}
+.pop{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+#card{background:#fff;color:#1b1440;border-radius:18px;padding:12px 16px;font-size:17px;line-height:1.35;text-align:center;max-width:94%}
+#card.wide{width:94%;padding:8px}
+#card b{display:block;font-size:19px;color:#6a1bd1}
+#top{position:absolute;top:0;left:0;right:0;padding:10px 12px;z-index:5}
+#seg{display:flex;gap:3px}
+#seg i{flex:1;height:4px;border-radius:2px;background:#ffffff55}
+#seg i.on{background:#ffe600}
+#bar{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-weight:700;font-size:15px}
+#cap{position:absolute;top:58%;left:8px;right:8px;transform:translateY(-50%);text-align:center;font-weight:900;font-size:33px;line-height:1.12;z-index:4;pointer-events:none;paint-order:stroke fill;-webkit-text-stroke:7px #000}
+#cap span{display:inline-block;margin:0 5px}
+#cap .hi{color:#ffe600;transform:scale(1.13)}
+.chr{position:absolute;bottom:4px;width:104px;z-index:3;transition:transform .2s;transform-origin:50% 100%}
+#c0{left:6px}#c1{right:6px}
+.chr.talk{transform:scale(1.22)}
+.chr.talk svg{animation:bob .28s infinite alternate}
+@keyframes bob{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(-8px)}}
+.mo{transform-box:fill-box;transform-origin:center}
+.talk .mo{animation:mo .13s infinite alternate}
+@keyframes mo{from{transform:scaleY(.6)}to{transform:scaleY(3.4)}}
+#side{position:absolute;right:8px;bottom:142px;display:flex;flex-direction:column;gap:8px;z-index:6}
+#side button{width:44px;height:44px;border-radius:50%;background:#000a;color:#fff;font-size:15px;font-weight:700}
+#ps{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);font-size:80px;z-index:6;pointer-events:none;display:none}
+.panel{position:absolute;inset:0;z-index:10;background:#130a2ef7;overflow-y:auto;touch-action:pan-y;padding:24px 18px 40px;display:none}
+.panel h1{font-size:34px;line-height:1.1;margin-bottom:12px}
+.panel h2{font-size:21px;margin:4px 0 12px}
+.pt{background:#fff;color:#1b1440;border-radius:12px;padding:9px 12px;margin-bottom:8px;font-size:15px;line-height:1.4}
+.pt b{color:#6a1bd1}
+.dg{background:#fff;border-radius:12px;padding:8px;margin-bottom:8px}
+.dg svg,#card svg{display:block;width:100%}
+.big{display:block;width:100%;padding:14px;border-radius:14px;background:#ffe600;color:#1b1440;font-weight:800;font-size:17px;margin-top:10px}
+.op{display:block;width:100%;padding:13px;border-radius:14px;background:#3a2a78;color:#fff;font-weight:700;font-size:16px;margin-top:8px}
+.op.ok{background:#0f8a55}.op.no{background:#b3263a;animation:shk .3s}
+@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fb{min-height:24px;margin-top:10px;font-weight:700;color:#ffe600}
+.fl{background:#e1f5ee;color:#04342c;border-radius:9px;padding:6px 10px;font-size:15px;font-weight:700;text-align:center}
+.ar{color:#6a1bd1;text-align:center;font-weight:900;line-height:18px}
+.cf{position:absolute;font-size:28px;z-index:20;pointer-events:none;animation:cf 1.3s forwards ease-out}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(400deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pop,.chr.talk svg,.talk .mo,.op.no{animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="scene"><div id="emo"></div><div id="card"></div></div>
+  <canvas id="game" aria-hidden="true"></canvas>
+  <div id="top"><div id="seg"></div><div id="bar"><span id="ttl"></span><span id="xp"></span></div></div>
+  <div id="cap"></div>
+  <div class="chr" id="c0"><svg viewBox="0 0 86 96"><path d="M30 78v14M54 78v14" stroke="#412402" stroke-width="4"/><path d="M12 32C2 12 24 8 43 10C64 8 84 12 74 32V80H12Z" fill="#EF9F27" stroke="#854F0B" stroke-width="4"/><circle cx="31" cy="42" r="9" fill="#fff"/><circle cx="55" cy="42" r="9" fill="#fff"/><circle cx="33" cy="43" r="4"/><circle cx="53" cy="43" r="4"/><ellipse class="mo" cx="43" cy="63" rx="9" ry="2.5" fill="#4A1B0C"/></svg></div>
+  <div class="chr" id="c1"><svg viewBox="0 0 86 96"><path d="M32 82v10M54 82v10" stroke="#222" stroke-width="4"/><path d="M34 14q-6-6 0-12M50 14q-6-6 0-12" stroke="#fff" stroke-width="3" fill="none"/><path d="M14 20H72L64 84H22Z" fill="#E6F1FB"/><path d="M16 32H70L64 84H22Z" fill="#D85A30"/><circle cx="33" cy="46" r="10" fill="#fff" stroke="#222" stroke-width="3"/><circle cx="54" cy="46" r="10" fill="#fff" stroke="#222" stroke-width="3"/><circle cx="33" cy="47" r="3.5"/><circle cx="54" cy="47" r="3.5"/><ellipse class="mo" cx="43" cy="68" rx="8" ry="2.5" fill="#4A1B0C"/></svg></div>
+  <div id="side">
+    <button id="bv" aria-label="Voice on or off">🔊</button>
+    <button id="bm" aria-label="Music on or off">🎵</button>
+    <button id="bs" aria-label="Change speed">1x</button>
+  </div>
+  <div id="ps">⏸️</div>
+  <div class="panel" id="end"></div>
+  <div class="panel" id="start" style="display:block">
+    <h1>🍞☕<br>SE Unit 2 in 15 reels</h1>
+    <div class="pt"><b>Toasty</b> asks the doubts. <b>Chai Sir</b> explains them.</div>
+    <div class="pt">👆 Swipe up for the next reel<br>⏸️ Tap to pause<br>🧠 Answer the quiz to earn points<br>🎧 Turn your volume up</div>
+    <button class="big" id="go">Start ▶</button>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+
+/* ---------- diagrams ---------- */
+const svg = (h, s) => `<svg viewBox="0 0 340 ${h}" font-size="12" font-family="system-ui" fill="#1b1440"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6a1bd1"/></marker></defs>${s}</svg>`;
+const tx = (x, y, t, a) => `<text x="${x}" y="${y}" text-anchor="${a || "middle"}">${t}</text>`;
+const bx = (x, y, w, h, t, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${f || "#e1f5ee"}" stroke="#0f6e56"/>` + tx(x + w / 2, y + h / 2 + 4, t);
+const ln = (a, b, c, d, m) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#6a1bd1" stroke-width="1.6" ${m ? 'marker-end="url(#ah)"' : ""}/>`;
+const man = (x, y, t) => `<g fill="none" stroke="#854f0b" stroke-width="1.6"><circle cx="${x}" cy="${y}" r="7"/><path d="M${x} ${y + 7}v17M${x - 10} ${y + 14}h20M${x} ${y + 24}l-8 11M${x} ${y + 24}l8 11"/></g>` + tx(x, y + 50, t);
+const ov = (x, y, t) => `<ellipse cx="${x}" cy="${y}" rx="62" ry="15" fill="#eeedfe" stroke="#6a1bd1"/>` + tx(x, y + 4, t);
+const life = x => `<line x1="${x}" y1="24" x2="${x}" y2="134" stroke="#888" stroke-dasharray="4 3"/>`;
+const flow = (a, loop) => a.map((x, i) => (i ? '<div class="ar">↓</div>' : "") + `<div class="fl">${x}</div>`).join("") + (loop ? '<div class="ar">↺ repeat</div>' : "");
+const D = {
+  context: svg(118, ln(110,24,140,46)+ln(230,24,200,46)+ln(110,94,140,74)+ln(230,94,200,74)+bx(4,8,106,28,"Student records")+bx(230,8,106,28,"Fee system")+bx(4,82,106,28,"Email system")+bx(230,82,106,28,"Results system")+bx(110,44,120,32,"Exam system","#ffe08a")),
+  usecase: svg(130, `<rect x="92" y="2" width="156" height="124" rx="6" fill="none" stroke="#0f6e56"/>`+ln(56,42,108,24)+ln(56,48,108,62)+ln(284,48,232,102)+ov(170,24,"Take exam")+ov(170,63,"View result")+ov(170,102,"Manage questions")+man(40,28,"Student")+man(300,28,"Admin")),
+  sequence: svg(138, life(45)+life(170)+life(290)+bx(5,2,80,22,"Student","#ffe08a")+bx(125,2,90,22,"Exam system")+bx(240,2,98,22,"Question DB")+ln(45,48,168,48,1)+ln(170,72,288,72,1)+ln(290,96,172,96,1)+ln(170,124,47,124,1)+tx(107,43,"start exam")+tx(230,67,"get questions")+tx(230,91,"questions")+tx(107,119,"show paper")),
+  classes: svg(206, `<rect x="14" y="4" width="130" height="70" fill="#fff3d6" stroke="#854f0b"/><path d="M14 26h130M14 48h130" stroke="#854f0b"/>`+tx(79,19,"Person")+tx(22,41,"name, phone","start")+tx(22,64,"login()","start")+tx(154,19,"← name","start")+tx(154,41,"← attributes","start")+tx(154,64,"← operations","start")+`<path d="M79 74l-8 13h16Z" fill="#fff" stroke="#6a1bd1"/><path d="M79 87v12M40 112V99h80v13" stroke="#6a1bd1" fill="none"/>`+bx(4,112,70,24,"Student")+bx(86,112,70,24,"Teacher")+tx(172,106,"Generalization:","start")+tx(172,122,"triangle at parent","start")+bx(4,164,76,28,"Course")+`<path d="M80 178l10-6l10 6l-10 6Z" fill="#fff" stroke="#6a1bd1"/>`+ln(100,178,130,178)+bx(130,164,66,28,"Module")+tx(206,174,"Aggregation:","start")+tx(206,190,"diamond at whole","start")),
+  state: svg(152, bx(4,10,82,30,"Waiting","#eeedfe")+bx(128,10,82,30,"Set time","#eeedfe")+bx(252,10,82,30,"Enabled","#eeedfe")+bx(252,102,82,30,"Cooking","#ffe08a")+bx(128,102,82,30,"Disabled","#ffd9d0")+ln(86,25,126,25,1)+ln(210,25,250,25,1)+ln(293,40,293,100,1)+ln(252,117,212,117,1)+ln(252,104,72,42,1)+tx(286,74,"start","end")+tx(231,147,"door open")+tx(112,82,"done")),
+  re: flow(["Elicitation","Specification","Validation"], 1),
+  elicit: flow(["1. Discovery","2. Classification and organization","3. Prioritization and negotiation","4. Documentation"], 1),
+  change: flow(["1. Problem analysis and change specification","2. Change analysis and costing","3. Change implementation"]),
+  mda: flow(["CIM: main ideas","PIM: no platform","PSM: one platform","Code"])
+};
+
+/* ---------- reels: d = [speaker, words, emoji, point number or "g" for diagram] ---------- */
+const R = [
+{t:"What is a requirement?",c:["#7b2ff7","#f107a3"],p:[["Requirements engineering","Finding, analysing, writing and checking what a system must do"],["User requirements","Simple words, for clients and managers"],["System requirements","Full detail, for engineers and developers"],["Example","User: give a monthly report. System: create it on the last working day, one per clinic"]],
+d:[[0,"I coded for three weeks. The client hates it. Why?","😭"],[1,"Because you never asked what he wants.","🤦"],[1,"Requirements engineering means finding, analysing, writing and checking what the system must do.","🔍",0],[1,"User requirements use simple words, for clients and managers.","🗣️",1],[1,"System requirements give full detail, for developers.","🛠️",2],[1,"Look. Same need, but more detail.","📊",3],[0,"So user is the trailer, and system is the full movie!","🎬"]],q:["Which one has more detail?","System requirements","User requirements"]},
+{t:"Functional vs non-functional",c:["#0072ff","#00c6a7"],p:[["Functional","What the system does: login, search, transfer money"],["Non-functional","How well it does it: speed, security, availability"],["Bank example","Transfer money is functional. Within 3 seconds is non-functional"],["Why it matters","If a non-functional need fails, the whole system can become useless"]],
+d:[[0,"My login works! It takes forty minutes, but it works!","🐌"],[1,"The function passed. The quality failed.","💀"],[1,"Functional means what the system does. Like login or transfer money.","💸",0],[1,"Non-functional means how well it does it. Speed, security, availability.","⚡",1],[1,"Transfer money is functional. Within three seconds is non-functional.","🏦",2],[0,"And working 99.99 percent of the time?","🤔"],[1,"Non-functional. If it fails, nobody can use the system.","🚨",3]],q:["\"Transfer within 3 seconds\": the time limit is...","Non-functional","Functional"]},
+{t:"3 types of non-functional",c:["#f7971e","#d31027"],p:[["Make it testable","Write: reply within 2 seconds. Do not write: fast"],["Product","How the software behaves: speed, security, usability"],["Organizational","Company rules, such as login with an ID card"],["External","Outside rules: laws, regulators, ethics"],["Measures","Speed: response time. Reliability: mean time to failure. Ease of use: training time"]],
+d:[[0,"The client said make it fast. How fast is fast?","🏎️"],[1,"Exactly the problem. Always write a number.","🔢",0],[1,"Type one. Product. How the software behaves.","📱",1],[1,"Type two. Organizational. Rules of the company.","🏢",2],[1,"Type three. External. Laws and outside rules.","⚖️",3],[0,"P, O, E. Product, Organizational, External!","🧠"],[1,"Add these measures in the exam for extra marks.","📏",4]],q:["A privacy law gives which type?","External","Product"]},
+{t:"The SRS document",c:["#11998e","#1d5c2f"],p:[["SRS","Official statement of what developers must build"],["Used by","Customers, managers, system engineers, testers, maintenance engineers"],["Start","Preface, introduction, glossary, user requirements"],["Middle","System architecture, system requirements, system models"],["End","System evolution, appendices, index"]],
+d:[[0,"Where do I write all this? The WhatsApp group?","📱"],[1,"No! In the software requirements document. The SRS.","📕",0],[1,"Customers, managers, engineers and testers all use it.","👥",1],[1,"The start has preface, introduction, glossary, user requirements.","1️⃣",2],[1,"The middle has architecture, system requirements, system models.","2️⃣",3],[1,"The end has evolution, appendices, index.","3️⃣",4],[0,"University system question? I just fill these ten parts!","💯"]],q:["Expected future changes go in...","System evolution","Glossary"]},
+{t:"Writing requirements",c:["#8e2de2","#2b0a8f"],p:[["Standard format","One or two sentences for each requirement"],["Shall and should","Shall = must have. Should = nice to have"],["Keep it clear","Avoid technical words and give the reason"],["Four ways to write","Natural language, structured form, diagrams, maths"],["Structured form","Function, inputs, outputs, action, precondition, postcondition"]],
+d:[[0,"I wrote: the system should maybe be good.","✍️"],[1,"Nobody can build that! Use a standard format.","📐",0],[1,"Shall means must have. Should means nice to have.","❗",1],[1,"Use easy words, and write the reason too.","💬",2],[1,"Four ways to write. Natural language, forms, diagrams, maths.","4️⃣",3],[1,"A structured form has fixed boxes, so you miss less.","📋",4],[0,"The system shall lock after three wrong passwords. Clean!","🔒"]],q:["Which word means must have?","Shall","Should"]},
+{t:"The RE process",c:["#fc466b","#3f5efb"],g:"re",p:[["Elicitation","Find out what people need"],["Specification","Write it down clearly"],["Validation","Check it is what the customer wants"],["Rounds","Early: business and user needs. Later: detailed system needs"],["Feasibility study","Is it useful, affordable, and able to work with other systems?"]],
+d:[[0,"I finish requirements once and never look back, right?","😎"],[1,"Wrong. It goes round and round, like a spiral.","🌀"],[1,"Elicitation. Find out what people need.","👂",0],[1,"Specification. Write it down clearly.","📝",1],[1,"Validation. Check it is what the customer wants.","✅",2],[1,"Then repeat, with more detail each time.","🔁","g"],[1,"A short feasibility study tells you if it is worth doing.","💰",4],[0,"Ask, write, check, repeat!","🔥"]],q:["The final output of this process is...","The requirements document","The source code"]},
+{t:"Elicitation steps (CIE question)",c:["#f953c6","#7a1fa2"],g:"elicit",p:[["1. Discovery","Talk to stakeholders and find their needs"],["2. Classification and organization","Group similar needs together"],["3. Prioritization and negotiation","Rank the needs and settle conflicts"],["4. Documentation","Write them down and start the next round"],["Why it is hard","People are unsure, needs conflict, things keep changing"]],
+d:[[1,"Wake up! This came for five marks in your CIE.","⏰"],[1,"One. Talk to people and discover their needs.","🗣️",0],[1,"Two. Group similar needs together.","🗂️",1],[1,"Three. Rank them and settle the conflicts.","🤝",2],[0,"Students want zero exams. Teachers want ten!","🥊"],[1,"That is why we negotiate. Four. Write it all down.","📝",3],[1,"Draw this loop in the exam.","✏️","g"],[0,"Talk, group, settle, write. Repeat!","🎯"]],q:["Conflicts are settled in...","Prioritization and negotiation","Documentation"]},
+{t:"How to get requirements",c:["#00b4db","#004e92"],p:[["Interviews","Closed: fixed questions. Open: free discussion"],["Ethnography","Watch people work and find needs they forget to mention"],["Stories","The big picture in simple words"],["Scenarios","Start, normal flow, what can go wrong, other activities, end state"],["Best method","Use interviews and observation together"]],
+d:[[0,"People never tell me what they want!","🤐"],[1,"Interview them. Closed has fixed questions. Open is free talk.","🎤",0],[1,"Or use ethnography. Watch them do their real work.","👀",1],[0,"So I just stand behind them and stare?","🧍"],[1,"With permission. And a notebook.","📓"],[1,"Stories give the big picture.","📖",2],[1,"Scenarios give each step, even what can go wrong.","🎭",3],[1,"Use interviews and observation together.","🏆",4]],q:["Watching people at work is called...","Ethnography","A closed interview"]},
+{t:"Checking requirements",c:["#56ab2f","#0b486b"],p:[["Validity","Does it meet the real need?"],["Consistency","No two requirements conflict"],["Completeness","Nothing is missing"],["Realism","Possible with the budget, time and technology"],["Verifiability","Can we test it?"],["3 techniques","Reviews, prototyping, test-case generation"]],
+d:[[0,"Why check? Let me just start coding!","🏃"],[1,"One wrong requirement means redoing design, code and tests.","💸"],[1,"Check one. Validity. Is it the real need?","🎯",0],[1,"Two. Consistency. No fights between requirements.","⚔️",1],[1,"Three. Completeness. Nothing is missing.","🧩",2],[1,"Four. Realism. Can we afford it and build it?","💰",3],[1,"Five. Verifiability. Can we test it?","🧪",4],[1,"Three techniques. Reviews, prototypes, test cases.","🛠️",5]],q:["Two requirements say opposite things. Which check fails?","Consistency","Realism"]},
+{t:"When requirements change",c:["#ff512f","#7a0f5a"],g:"change",p:[["1. Problem analysis and change specification","Is the change valid?"],["2. Change analysis and costing","What will it affect, and what will it cost?"],["3. Change implementation","Update the document, design and code"],["Planning needs","Unique IDs, a change process, traceability, tools"],["Traceability","Links between requirements, their sources and the design"]],
+d:[[0,"The client changed his mind. Again. At two a.m.","📞"],[1,"Normal. Business, laws and technology keep changing.","🌪️"],[1,"Stage one. Is this change valid?","🔍",0],[1,"Stage two. What will it affect and cost?","🧮",1],[1,"Stage three. Update the document, design and code.","🔧",2],[1,"Draw these three boxes in the exam.","✏️","g"],[1,"Give every requirement an ID, and plan the tools.","🆔",3],[1,"Traceability links show what else will be affected.","🔗",4]],q:["The cost is worked out in stage...","Two","One"]},
+{t:"System and context models",c:["#4776e6","#8e54e9"],g:"context",p:[["System model","A simple view of a system that leaves out some detail"],["Four views","Context, interaction, structure, behaviour"],["Context model","Shows the system and other systems around it. Fixes the boundary"],["Activity diagram","Shows the steps of a process and their order"]],
+d:[[0,"System model? Like a fashion model?","💃"],[1,"No! A simple view of a system, with less detail.","🗺️",0],[1,"Four views. Context, interaction, structure, behaviour.","4️⃣",1],[1,"A context model shows the systems around ours.","🌍","g"],[1,"It fixes the boundary. What is inside, what is outside.","🚧",2],[1,"An activity diagram shows the steps of a process.","👣",3],[0,"Context is the map. Activity is the route!","📍"]],q:["A context model mainly shows...","The system boundary","Class attributes"]},
+{t:"Use case diagram (CIE question)",c:["#ee0979","#c43e00"],g:"usecase",p:[["Use case diagram","Shows who uses the system and for what"],["Actor","A user or another system, drawn as a stick figure"],["Use case","A task, drawn as an oval"],["Add a description","Actors, data, stimulus, response, comments"]],
+d:[[1,"Online exam system. This came in your CIE.","📝"],[1,"A use case diagram shows who does what.","🙋",0],[1,"Stick figures are actors. People or other systems.","🕴️",1],[1,"Ovals are the tasks.","🥚",2],[1,"See? Student takes the exam. Admin manages questions.","👇","g"],[0,"That is it? Stick figures and ovals? Free marks!","🤑"],[1,"Add a short table for each use case too.","📋",3]],q:["An oval in a use case diagram is...","A task","An actor"]},
+{t:"Sequence and class diagrams",c:["#1a2980","#13a8b0"],g:"sequence",g2:"classes",p:[["Sequence diagram","Messages in time order. Read from top to bottom"],["Use case vs sequence","Use case gives the overview. Sequence gives detailed steps"],["Class box","Name, attributes, operations"],["Generalization","Child class inherits from parent. Triangle at the parent"],["Aggregation","A whole made of parts. Diamond at the whole"],["Multiplicity","1..* means one or more"]],
+d:[[0,"Sequence diagram looks scary!","😨"],[1,"It is just a chat history. Read top to bottom.","💬","g"],[1,"Use case is the overview. Sequence is the detailed steps.","🆚",1],[1,"Now the class diagram.","🏫","g2"],[1,"Each box has a name, attributes and operations.","📦",2],[1,"Generalization means the child inherits from the parent.","👨‍👦",3],[0,"Like I inherited my dad's old phone.","📞"],[1,"Aggregation. A whole made of parts. Diamond at the whole.","💎",4],[1,"One dot dot star means one or more.","⭐",5]],q:["The aggregation diamond is next to...","The whole","The part"]},
+{t:"Behavioural models",c:["#b8860b","#a11d33"],g:"state",p:[["Behavioural model","Shows what a system does while it is running"],["Data-driven","Input, process, output. Example: phone billing. Use a data-flow or activity diagram"],["Event-driven","An event changes the state. Example: microwave. Use a state diagram"],["Reading it","Boxes are states. Arrows are events"]],
+d:[[1,"What does the system do while it runs?","🏃",0],[1,"Data-driven. Data goes in, gets processed, output comes out.","⚙️",1],[0,"Like my phone bill. Calls in, sadness out.","😢"],[1,"Event-driven. Something happens, and the state changes.","🎬",2],[1,"Look at a microwave. Press start, and it cooks.","🍿","g"],[0,"And if I open the door?","🚪"],[1,"It gets disabled, for safety. That is an event.","🛑",3]],q:["Best diagram for a microwave?","State diagram","Class diagram"]},
+{t:"Model-driven engineering",c:["#6a11cb","#0b8457"],g:"mda",p:[["MDE","Models are the main output, and tools make the code from them"],["CIM","Computation independent. Main ideas of the domain"],["PIM","Platform independent. How the system works"],["PSM","Platform specific. Made for one platform, like Java"],["MDE vs MDA","MDE covers the whole process. MDA covers design and implementation"],["Pros and cons","Reuse and fewer errors. But tools are costly and it does not suit agile well"]],
+d:[[0,"I draw a diagram and the code comes out?","🤯"],[1,"That is the idea. Models first, tools make the code.","🤖",0],[1,"C I M. The main ideas.","💡",1],[1,"P I M. How it works, with no platform.","🧠",2],[1,"P S M. Made for one platform, like Java.","☕",3],[1,"Then the code. Remember this order.","👇","g"],[1,"Good for reuse, but the tools are costly.","⚖️",5],[0,"Unit two done! My brain is toast. So am I!","🎉"]],q:["Which model does not depend on a platform?","PIM","PSM"]}
+];
+const IMP = [
+["Must do ⭐⭐⭐",["Functional vs non-functional, with a scenario","SRS structure for a given system","Elicitation and analysis steps, with diagram","Use case diagram for a given system","Use case vs sequence models"]],
+["Should do ⭐⭐",["Validation checks and techniques","Requirements change management","Interviews, ethnography, scenarios","Class diagram with generalization and aggregation","State diagram of a microwave"]],
+["Read once ⭐",["Context models and activity diagrams","CIM, PIM and PSM","Ways of writing requirements"]]
+];
+
+/* ---------- state ---------- */
+let r = 0, li = 0, playing = false, voice = true, music = true, speed = 1, tok = 0, timers = [], tick = null, V = [], utt = null, done = {};
+try { done = JSON.parse(localStorage.getItem("se2") || "{}") || {}; } catch (e) {}
+const hasTTS = "speechSynthesis" in window;
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- sound ---------- */
+let ac = null, beat = 0;
+function wake() { const C = window.AudioContext || window.webkitAudioContext; if (!ac && C) ac = new C(); if (ac && ac.state === "suspended") ac.resume(); }
+function tone(f, len, type, vol, to) {
+  if (!ac) return;
+  const o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime;
+  o.type = type; o.frequency.setValueAtTime(f, n);
+  if (to) o.frequency.exponentialRampToValueAtTime(to, n + len);
+  g.gain.setValueAtTime(vol, n); g.gain.exponentialRampToValueAtTime(0.001, n + len);
+  o.connect(g); g.connect(ac.destination); o.start(n); o.stop(n + len);
+}
+setInterval(() => {
+  if (!music || !playing) return;
+  const k = beat++ % 16;
+  if (k % 4 === 0) tone(130, 0.16, "sine", 0.12, 45);
+  if (k % 4 === 2) tone(6000, 0.03, "square", 0.006);
+  if ([0, 3, 6, 10, 12].includes(k)) tone([110, 131, 98, 147][Math.floor(beat / 16) % 4], 0.18, "triangle", 0.045);
+}, 150);
+
+/* ---------- voice ---------- */
+function pickVoices() {
+  const en = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+  const list = en.filter(v => /IN/.test(v.lang)).concat(en.filter(v => !/IN/.test(v.lang)));
+  V = [list[0], list[1] || list[0]];
+}
+if (hasTTS) { pickVoices(); speechSynthesis.onvoiceschanged = pickVoices; }
+
+/* ---------- player ---------- */
+function stop() {
+  tok++; timers.forEach(clearTimeout); timers = []; clearInterval(tick);
+  if (hasTTS) speechSynthesis.cancel();
+  $("c0").classList.remove("talk"); $("c1").classList.remove("talk");
+}
+function later(f, ms) { timers.push(setTimeout(f, ms)); }
+function pop(el) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+function caption(words, i) {
+  i = Math.min(i, words.length - 1);
+  const s = Math.floor(i / 4) * 4, c = $("cap"); c.textContent = "";
+  words.slice(s, s + 4).forEach((w, k) => { const e = document.createElement("span"); e.textContent = w; if (s + k === i) e.className = "hi"; c.append(e); });
+}
+function showCard(x, k) {
+  const c = $("card"); c.className = "";
+  if (k === undefined) { c.style.display = "none"; return; }
+  c.style.display = "block"; c.textContent = "";
+  if (k === "g" || k === "g2") { c.innerHTML = D[x[k]]; c.className = "wide"; }
+  else { const b = document.createElement("b"); b.textContent = x.p[k][0]; c.append(b, x.p[k][1]); }
+  pop(c);
+}
+function say() {
+  stop();
+  const x = R[r];
+  if (li >= x.d.length) { finish(); return; }
+  const [s, text, emo, k] = x.d[li], words = text.split(" "), my = tok;
+  const isDiagram = k === "g" || k === "g2";
+  $("emo").textContent = emo; $("emo").style.display = isDiagram ? "none" : "block"; pop($("emo"));
+  showCard(x, k); caption(words, 0);
+  if (!playing) return;
+  tone(520, 0.08, "sine", 0.06, 900);
+  $("c" + s).classList.add("talk");
+  let i = 0;
+  tick = setInterval(() => { if (i < words.length - 1) caption(words, ++i); }, 340 / speed);
+  const next = () => { if (my === tok) { li++; say(); } };
+  const wait = (words.length * 340 + 700 + (isDiagram ? 1500 : 0)) / speed;
+  if (voice && hasTTS) {
+    utt = new SpeechSynthesisUtterance(text);
+    if (V[s]) { utt.voice = V[s]; utt.lang = V[s].lang; } else utt.lang = "en-IN";
+    utt.rate = Math.min(2, 1.08 * speed); utt.pitch = s ? 0.75 : 1.6;
+    utt.onboundary = e => { if (my !== tok || (e.name && e.name !== "word")) return; clearInterval(tick); caption(words, text.slice(0, e.charIndex).split(" ").length - 1); };
+    utt.onend = () => { if (my === tok) later(next, isDiagram ? 1500 : 160); };
+    utt.onerror = () => { if (my === tok) later(next, wait); };
+    later(() => { if (my === tok) speechSynthesis.speak(utt); }, 60);
+    later(next, wait * 2 + 3500);
+  } else later(next, wait);
+}
+function hud() {
+  $("ttl").textContent = (r + 1) + ". " + R[r].t;
+  $("xp").textContent = "⭐ " + Object.keys(done).length * 10;
+  [...$("seg").children].forEach((e, i) => e.classList.toggle("on", i <= r));
+}
+function load(i) {
+  stop(); $("end").style.display = "none"; $("ps").style.display = "none";
+  if (i >= R.length) { important(); return; }
+  r = Math.max(0, i); li = 0; playing = true;
+  $("scene").style.background = `linear-gradient(160deg,${R[r].c[0]},${R[r].c[1]})`;
+  hud(); tone(300, 0.18, "sawtooth", 0.03, 1200); say();
+}
+function toggle() {
+  if ($("end").style.display === "block" || $("start").style.display !== "none") return;
+  playing = !playing; $("ps").style.display = playing ? "none" : "block";
+  if (playing) say(); else stop();
+}
+function add(parent, tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; parent.append(e); return e; }
+function points(p, list) { list.forEach(([a, b]) => { const e = add(p, "div", "pt"); add(e, "b", "", a + ": "); e.append(b); }); }
+function finish() {
+  playing = false; const x = R[r], p = $("end"); p.textContent = ""; p.style.display = "block"; p.scrollTop = 0;
+  add(p, "h2", "", "🧠 " + x.q[0]);
+  const ops = [[x.q[1], 1], [x.q[2], 0]]; if (Math.random() < 0.5) ops.reverse();
+  const btns = ops.map(([t, ok]) => { const b = add(p, "button", "op", t); b.onclick = () => answer(b, ok); return b; });
+  const fb = add(p, "div", "fb"); fb.setAttribute("aria-live", "polite");
+  function answer(b, ok) {
+    if (ok) { b.classList.add("ok"); btns.forEach(z => z.disabled = true); done[r] = 1; try { localStorage.setItem("se2", JSON.stringify(done)); } catch (e) {} fb.textContent = "Correct! +10 ⭐"; hud(); party(); [523, 659, 784].forEach((f, i) => setTimeout(() => tone(f, 0.2, "triangle", 0.12), i * 90)); }
+    else { b.classList.remove("no"); void b.offsetWidth; b.classList.add("no"); fb.textContent = "Not this one. Read the points below and try again."; tone(160, 0.3, "sawtooth", 0.07, 80); }
+  }
+  const n = add(p, "button", "big", r === R.length - 1 ? "Important questions →" : "Next reel ↑"); n.onclick = () => load(r + 1);
+  const h = add(p, "h2", "", "✍️ Write this in the exam"); h.style.marginTop = "22px";
+  points(p, x.p);
+  ["g", "g2"].forEach(k => { if (x[k]) add(p, "div", "dg").innerHTML = D[x[k]]; });
+  add(p, "button", "op", "↺ Watch again").onclick = () => load(r);
+}
+function important() {
+  playing = false; const p = $("end"); p.textContent = ""; p.style.display = "block"; p.scrollTop = 0; party();
+  add(p, "h1", "", "🎉 Unit 2 done!"); add(p, "h2", "", "Points: " + Object.keys(done).length * 10 + " / " + R.length * 10);
+  IMP.forEach(([h, l]) => { add(p, "h2", "", h); l.forEach((q, i) => add(p, "div", "pt", (i + 1) + ". " + q)); });
+  const s = add(p, "button", "big", "Share with friends 📤");
+  s.onclick = async () => {
+    try { if (navigator.share) await navigator.share({ title: document.title, text: "Learn SE Unit 2 with reels", url: location.href }); else { await navigator.clipboard.writeText(location.href); s.textContent = "Link copied ✅"; } } catch (e) {}
+  };
+  add(p, "button", "op", "↺ Start again").onclick = () => load(0);
+}
+function party() {
+  if (calm) return;
+  for (let i = 0; i < 18; i++) {
+    const e = add($("app"), "div", "cf", ["🎉", "⭐", "🔥", "🍞", "💯"][i % 5]);
+    e.style.left = "46%"; e.style.top = "42%";
+    e.style.setProperty("--x", (Math.random() * 380 - 190) + "px"); e.style.setProperty("--y", (Math.random() * 500 - 300) + "px");
+    setTimeout(() => e.remove(), 1400);
+  }
+}
+
+/* ---------- controls ---------- */
+R.forEach(() => add($("seg"), "i"));
+$("go").onclick = () => {
+  wake();
+  if (hasTTS) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); }
+  $("start").style.display = "none"; load(0);
+};
+$("bv").onclick = () => { voice = !voice; $("bv").textContent = voice ? "🔊" : "🔇"; if (playing) say(); };
+$("bm").onclick = () => { music = !music; $("bm").style.opacity = music ? 1 : 0.4; };
+$("bs").onclick = () => { speed = speed === 1 ? 1.5 : speed === 1.5 ? 0.8 : 1; $("bs").textContent = speed + "x"; if (playing) say(); };
+let sy = null;
+$("app").addEventListener("pointerdown", e => { sy = e.target.closest("button,.panel") ? null : e.clientY; });
+$("app").addEventListener("pointerup", e => { if (sy === null) return; const d = e.clientY - sy; sy = null; if (d < -50) load(r + 1); else if (d > 50) load(r - 1); else toggle(); });
+let lastWheel = 0;
+$("app").addEventListener("wheel", e => { if (e.target.closest(".panel") || Date.now() - lastWheel < 900 || Math.abs(e.deltaY) < 20) return; lastWheel = Date.now(); load(r + (e.deltaY > 0 ? 1 : -1)); }, { passive: true });
+addEventListener("keydown", e => {
+  if ($("start").style.display !== "none" || e.target.tagName === "BUTTON") return;
+  if (e.key === "ArrowDown") load(r + 1); else if (e.key === "ArrowUp") load(r - 1); else if (e.key === " ") { e.preventDefault(); toggle(); }
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden && playing) toggle(); });
+
+/* ---------- running game in the background ---------- */
+const cv = $("game"), g = cv.getContext("2d"); let W = 0, H = 0, lane = 0, px = 0, objs = [], dist = 0;
+function size() { const q = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * q; cv.height = H * q; g.setTransform(q, 0, 0, q, 0, 0); draw(); }
+const proj = (l, t) => { const p = t * t, half = W * (0.06 + p * 0.5); return { x: W / 2 + l * half * 0.64, y: H * 0.2 + p * H * 0.8, s: 8 + p * 50, half }; };
+function draw() {
+  g.fillStyle = "#1b1050"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#ff5fa2"; g.beginPath(); g.arc(W / 2, H * 0.2, H * 0.16, Math.PI, 0); g.fill();
+  g.fillStyle = "#0e7c61"; g.fillRect(0, H * 0.2, W, H * 0.8);
+  const a = proj(0, 0), b = proj(0, 1);
+  g.fillStyle = "#35306b"; g.beginPath(); g.moveTo(W / 2 - a.half, a.y); g.lineTo(W / 2 + a.half, a.y); g.lineTo(W / 2 + b.half, H); g.lineTo(W / 2 - b.half, H); g.fill();
+  g.fillStyle = "#ffffff30";
+  for (let i = 0; i < 9; i++) { const q = proj(0, ((i / 9 + dist) % 1)); g.fillRect(W / 2 - q.half, q.y, q.half * 2, q.s * 0.09); }
+  g.textAlign = "center"; g.textBaseline = "bottom";
+  objs.slice().sort((m, n) => m.t - n.t).forEach(o => { const q = proj(o.l, o.t); g.font = q.s + "px system-ui"; g.fillText(o.k ? "🐛" : "⭐", q.x, q.y); });
+  const q = proj(px, 0.84); g.font = "46px system-ui"; g.fillText("🍞", q.x, q.y - Math.abs(Math.sin(dist * 40)) * 9);
+}
+function step() {
+  if (playing && !calm) {
+    dist += 0.006;
+    if (Math.random() < 0.035) { const l = Math.floor(Math.random() * 3) - 1; if (!objs.some(o => o.t < 0.2)) objs.push({ l, t: 0, k: Math.random() < 0.5 }); }
+    objs.forEach(o => o.t += 0.0085);
+    const near = objs.filter(o => o.t > 0.45 && o.t < 0.9);
+    if (near.some(o => o.k && o.l === lane)) { const free = [0, -1, 1].filter(l => Math.abs(l - lane) === 1 && !near.some(o => o.k && o.l === l)); if (free.length) lane = free[0]; }
+    else { const star = near.find(o => !o.k); if (star && Math.abs(star.l - lane) === 1) lane = star.l; }
+    px += (lane - px) * 0.16;
+    objs = objs.filter(o => o.t < 1.05 && !(!o.k && o.t > 0.82 && Math.abs(o.l - px) < 0.4));
+    draw();
+  }
+  requestAnimationFrame(step);
+}
+$("scene").style.background = "linear-gradient(160deg,#7b2ff7,#f107a3)";
+addEventListener("resize", size); size(); step();
+</script>
+</body>
+</html>
