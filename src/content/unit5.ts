@@ -344,8 +344,54 @@ const unit5: Unit = {
       diagram: mgmtActivities,
       trick: 'Manager\'s five jobs = "PRPRP": Planning, Risk, People, Reporting, Proposal.',
       mistake: 'Listing only planning. Sommerville lists five activities; also say why software projects are harder (intangible, one-off, varied processes).',
-      quiz: [],
-      cards: [],
+      quiz: [
+        {
+          "q": "Which of these is NOT one of the management activities Sommerville lists?",
+          "options": [
+            "Proposal writing",
+            "Reporting",
+            "Writing all the source code",
+            "Risk management"
+          ],
+          "a": 2,
+          "why": "The five activities are project planning, risk management, people management, reporting and proposal writing. Coding is the developers' job."
+        },
+        {
+          "q": "Why is software project management harder than managing a bridge project?",
+          "options": [
+            "Software is cheaper",
+            "The product is intangible, so progress cannot be seen",
+            "Software teams are smaller",
+            "There are no deadlines"
+          ],
+          "a": 1,
+          "why": "Software is intangible; managers rely on others' documents to judge progress."
+        },
+        {
+          "q": "The manager of an IRCTC-style app sends a weekly progress summary to the client and to senior managers. Which activity is this?",
+          "options": [
+            "People management",
+            "Proposal writing",
+            "Reporting"
+          ],
+          "a": 2,
+          "why": "Reporting means telling customers and managers about progress at the right level of detail."
+        }
+      ],
+      cards: [
+        {
+          "front": "Five management activities?",
+          "back": "Project planning, risk management, people management, reporting, proposal writing."
+        },
+        {
+          "front": "Success criteria of a software project?",
+          "back": "Deliver on time, within budget, meeting customer expectations, with a well-working team."
+        },
+        {
+          "front": "Three reasons software management is different?",
+          "back": "The product is intangible, large projects are often one-off, and processes vary between companies."
+        }
+      ],
       questions: [
         {
           id: 'u5-q-mgmt',
@@ -404,8 +450,54 @@ const unit5: Unit = {
       diagram: riskProcess,
       trick: 'Process = "I Am Planning Monitoring": Identify, Analyse, Plan, Monitor. Strategies = "A-M-C": Avoid, Minimise, Contingency.',
       mistake: 'Mixing up the three risk categories, or forgetting the outputs of each stage. Also, analysis needs BOTH probability and effect.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        {
+          "q": "\"A competitor releases a similar food delivery app first.\" What kind of risk is this?",
+          "options": [
+            "Project risk",
+            "Business risk",
+            "Product risk"
+          ],
+          "a": 1,
+          "why": "Business risks affect the organization developing or buying the software."
+        },
+        {
+          "q": "What is the correct order of the risk management process?",
+          "options": [
+            "Analysis, identification, monitoring, planning",
+            "Identification, planning, analysis, monitoring",
+            "Identification, analysis, planning, monitoring",
+            "Planning, identification, analysis, monitoring"
+          ],
+          "a": 2,
+          "why": "Identify, analyse, plan, then monitor, and repeat."
+        },
+        {
+          "q": "The team pairs every developer with another so the project survives if one leaves. Which strategy is this?",
+          "options": [
+            "Minimisation strategy",
+            "Avoidance strategy",
+            "Contingency plan",
+            "Risk identification"
+          ],
+          "a": 0,
+          "why": "It reduces the impact of the risk if it happens, so it is minimisation."
+        }
+      ],
+      cards: [
+        {
+          "front": "Three categories of risk?",
+          "back": "Project risks (schedule, resources), product risks (quality, performance), business risks (the organization)."
+        },
+        {
+          "front": "Four stages of risk management?",
+          "back": "Risk identification, risk analysis, risk planning, risk monitoring."
+        },
+        {
+          "front": "Three kinds of risk strategy?",
+          "back": "Avoidance (lower the chance), minimisation (lower the impact), contingency plans (what to do if it happens)."
+        }
+      ],
       questions: [
         {
           id: 'u5-q-risk-process',
@@ -479,8 +571,54 @@ const unit5: Unit = {
       diagram: planningStages,
       trick: 'Plan three times: "Bid, Begin, Between" (proposal, startup, during the project).',
       mistake: 'Treating the plan as a one-time document. Sommerville stresses that the plan changes as the project goes on.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        {
+          "q": "At which stage is a plan made mainly to decide the price for a contract bid?",
+          "options": [
+            "Project startup",
+            "Proposal stage",
+            "During the project"
+          ],
+          "a": 1,
+          "why": "At the proposal stage you plan just enough to bid and set a price."
+        },
+        {
+          "q": "A college ERP plan was made in June. In August the team learns new needs. What should happen?",
+          "options": [
+            "Keep the June plan unchanged",
+            "Stop the project",
+            "Update the plan as knowledge grows",
+            "Write a brand new proposal"
+          ],
+          "a": 2,
+          "why": "Planning goes on throughout the project; the plan is updated regularly."
+        },
+        {
+          "q": "Which is a main use of a project plan?",
+          "options": [
+            "Replacing the requirements document",
+            "Letting the manager check progress against it",
+            "Testing the code",
+            "Choosing the programming language"
+          ],
+          "a": 1,
+          "why": "The plan tells people what to do and lets the manager spot slippage."
+        }
+      ],
+      cards: [
+        {
+          "front": "Three stages when planning happens?",
+          "back": "Proposal stage, project startup phase, and periodically throughout the project."
+        },
+        {
+          "front": "What does project planning involve?",
+          "back": "Breaking work into parts, assigning them to people, and predicting problems with possible solutions."
+        },
+        {
+          "front": "Plan-driven vs agile planning?",
+          "back": "Plan-driven plans the whole project in detail at the start; agile plans in increments, only the next part in detail."
+        }
+      ],
       questions: [],
     },
 
@@ -504,8 +642,54 @@ const unit5: Unit = {
       diagram: pricing,
       trick: 'Five pricing factors = "My Cat Can Read Faster": Market, Cost uncertainty, Contract terms, Requirements volatility, Financial health.',
       mistake: 'Writing "price = cost + profit" and stopping. The exam wants the factors that move the price and the idea of pricing to win.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        {
+          "q": "Which is usually the largest part of software development cost?",
+          "options": [
+            "Hardware",
+            "Travel",
+            "Effort costs (paying engineers)",
+            "Training"
+          ],
+          "a": 2,
+          "why": "Effort costs, including overheads, dominate."
+        },
+        {
+          "q": "A company quotes a low price for a hospital booking system because it will keep the code and sell it to other hospitals. Which factor is this?",
+          "options": [
+            "Contractual terms",
+            "Financial health",
+            "Cost estimate uncertainty"
+          ],
+          "a": 0,
+          "why": "Keeping ownership of the source code lets the developer lower the price."
+        },
+        {
+          "q": "What is \"pricing to win\"?",
+          "options": [
+            "Always charging the highest price",
+            "Setting the price by what the customer will pay, then fitting features to it",
+            "Adding 50% profit",
+            "Pricing only after delivery"
+          ],
+          "a": 1,
+          "why": "The price comes from the customer's budget; the scope is then agreed to match."
+        }
+      ],
+      cards: [
+        {
+          "front": "Three parts of software cost?",
+          "back": "Effort costs (with overheads), hardware and software costs, travel and training costs."
+        },
+        {
+          "front": "Five factors that affect pricing?",
+          "back": "Market opportunity, cost estimate uncertainty, contractual terms, requirements volatility, financial health."
+        },
+        {
+          "front": "Requirements volatility and price?",
+          "back": "If requirements may change, bid low to win, then charge more for the changes."
+        }
+      ],
       questions: [
         {
           id: 'u5-q-pricing',
@@ -563,8 +747,55 @@ const unit5: Unit = {
       diagram: planningProcess,
       trick: 'Plan sections: "I Organise Risky Hardware, Work, Schedule, Monitoring" = Introduction, Organization, Risk, Hardware/software, Work breakdown, Schedule, Monitoring.',
       mistake: 'Writing a generic plan without sections. Name all seven sections of the project plan in order.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        {
+          "q": "Which of these is a section of a project plan?",
+          "options": [
+            "Work breakdown",
+            "Source code listing",
+            "User manual",
+            "Test results"
+          ],
+          "a": 0,
+          "why": "Plan sections: introduction, organization, risk analysis, resource requirements, work breakdown, schedule, monitoring and reporting."
+        },
+        {
+          "q": "Which is a supplementary plan, not a main plan section?",
+          "options": [
+            "Risk analysis",
+            "Configuration management plan",
+            "Project schedule",
+            "Project organization"
+          ],
+          "a": 1,
+          "why": "Supplementary plans: configuration management, deployment, maintenance, quality and validation plans."
+        },
+        {
+          "q": "A main argument AGAINST plan-driven development is:",
+          "options": [
+            "It ignores risks",
+            "Many early decisions change later, so work is redone",
+            "It has no milestones",
+            "It cannot be used for big projects"
+          ],
+          "a": 1,
+          "why": "Early decisions often must be revised when the environment changes."
+        }
+      ],
+      cards: [
+        {
+          "front": "Seven sections of a project plan?",
+          "back": "Introduction, project organization, risk analysis, hardware and software resource requirements, work breakdown, project schedule, monitoring and reporting mechanisms."
+        },
+        {
+          "front": "Steps of the planning process?",
+          "back": "Identify constraints and risks, define milestones and deliverables, define schedule, do the work, monitor progress, replan when problems arise."
+        },
+        {
+          "front": "Five supplementary plans?",
+          "back": "Configuration management, deployment, maintenance, quality, validation plans."
+        }
+      ],
       questions: [
         {
           id: 'u5-q-project-plan',
@@ -623,8 +854,54 @@ const unit5: Unit = {
       diagram: scheduling,
       trick: 'Network shows ORDER, bar chart shows TIME. Critical path = the longest road; walk it slower and you arrive late.',
       mistake: 'Calling the critical path the shortest path. It is the LONGEST path through the network, and it gives the minimum project duration.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        {
+          "q": "What is the critical path in an activity network?",
+          "options": [
+            "The shortest path",
+            "The longest path of dependent tasks",
+            "The path with most people",
+            "The first task"
+          ],
+          "a": 1,
+          "why": "The longest path sets the minimum project time; delays on it delay the project."
+        },
+        {
+          "q": "Tasks: A 5 days, then B 10 days and C 4 days in parallel, then D 3 days. Total project time?",
+          "options": [
+            "22 days",
+            "12 days",
+            "18 days",
+            "14 days"
+          ],
+          "a": 2,
+          "why": "Longest path A-B-D = 5 + 10 + 3 = 18 days."
+        },
+        {
+          "q": "In the same project, how much slack does C have?",
+          "options": [
+            "6 days",
+            "0 days",
+            "4 days"
+          ],
+          "a": 0,
+          "why": "C ends on day 9, D starts on day 15, so C can slip 6 days."
+        }
+      ],
+      cards: [
+        {
+          "front": "Milestone vs deliverable?",
+          "back": "A milestone is a checkpoint to assess progress; a deliverable is a work product given to the customer."
+        },
+        {
+          "front": "Activity network vs bar chart?",
+          "back": "Activity network shows tasks and their dependencies (and critical path); bar (Gantt) chart shows each task against a timeline."
+        },
+        {
+          "front": "Four details of each scheduled task?",
+          "back": "Duration in calendar days, effort in person-days, a deadline, and a defined endpoint."
+        }
+      ],
       questions: [
         {
           id: 'u5-q-schedule',
@@ -694,8 +971,54 @@ const unit5: Unit = {
       diagram: estimation,
       trick: '"A Size Before Multiplying": Effort = A × Size^B × M. COCOMO II submodels in time order = "ACE RePost": Application composition, Early design, Reuse, Post-architecture.',
       mistake: 'Writing Effort = A × Size × B (no exponent). B is a POWER on Size because big projects need more than proportional effort.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        {
+          "q": "In Effort = A × Size^B × M, what does B show?",
+          "options": [
+            "Team size",
+            "That effort grows faster than size for big projects",
+            "The hourly cost",
+            "Number of modules"
+          ],
+          "a": 1,
+          "why": "B is an exponent (above 1 in COCOMO II) because large projects need extra coordination."
+        },
+        {
+          "q": "Which COCOMO II submodel is used for prototyping with application points?",
+          "options": [
+            "Post-architecture",
+            "Reuse",
+            "Early design",
+            "Application composition"
+          ],
+          "a": 3,
+          "why": "Application composition counts screens, reports and modules as application points."
+        },
+        {
+          "q": "A team estimates an exam portal by comparing it with three similar past projects. Which technique is this?",
+          "options": [
+            "Experience-based estimation",
+            "Algorithmic cost modeling",
+            "Post-architecture model"
+          ],
+          "a": 0,
+          "why": "Using expert judgement and past projects is experience-based."
+        }
+      ],
+      cards: [
+        {
+          "front": "General algorithmic cost formula?",
+          "back": "Effort = A × Size^B × M. A constant, Size of code or functionality, B exponent, M multiplier from project attributes."
+        },
+        {
+          "front": "Four COCOMO II submodels?",
+          "back": "Application composition, early design, reuse, post-architecture."
+        },
+        {
+          "front": "Early design model values?",
+          "back": "A = 2.94, B = 1.1 to 1.24, M = product of seven cost drivers."
+        }
+      ],
       questions: [
         {
           id: 'u5-q-cost',
@@ -786,8 +1109,55 @@ const unit5: Unit = {
       diagram: qualityMgmt,
       trick: 'Quality works at two levels: the Company sets the rules, the Project follows them ("C sets, P gets").',
       mistake: 'Defining quality only as "no bugs" or "meets the specification". Sommerville stresses fitness for purpose and non-functional attributes.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        {
+          "q": "Why should the quality team be independent of developers?",
+          "options": [
+            "To write the code faster",
+            "So it judges freely, without schedule pressure",
+            "To reduce documentation",
+            "Because testers cannot code"
+          ],
+          "a": 1,
+          "why": "An independent team can report quality problems honestly."
+        },
+        {
+          "q": "For a UPI app, security makes login slower and less easy to use. What does this show?",
+          "options": [
+            "Quality attributes can conflict",
+            "Security is not a quality attribute",
+            "Usability is always first",
+            "Quality cannot be planned"
+          ],
+          "a": 0,
+          "why": "Attributes conflict, so the quality plan must choose priorities."
+        },
+        {
+          "q": "Which is part of a quality plan?",
+          "options": [
+            "Salary details",
+            "Quality goals",
+            "Source code",
+            "Marketing slogans"
+          ],
+          "a": 1,
+          "why": "A quality plan has product introduction, product plans, process descriptions, quality goals, risks and risk management."
+        }
+      ],
+      cards: [
+        {
+          "front": "Two levels of quality management?",
+          "back": "Organization level: framework of processes and standards. Project level: apply them and write a quality plan."
+        },
+        {
+          "front": "Five parts of a quality plan?",
+          "back": "Product introduction, product plans, process descriptions, quality goals, risks and risk management."
+        },
+        {
+          "front": "What does software quality mean?",
+          "back": "Fitness for purpose: not only meeting the spec, but being usable, reliable, maintainable and right for users."
+        }
+      ],
       questions: [
         {
           id: 'u5-q-quality',
@@ -832,8 +1202,54 @@ const unit5: Unit = {
       diagram: standards,
       trick: 'PRODUCT = the "what" (documents, code look). PROCESS = the "how" (reviews, releases, changes).',
       mistake: 'Saying ISO 9001 guarantees good software. It only certifies that a defined quality process exists and is followed.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        {
+          "q": "A rule for the format of the change request form is a…",
+          "options": [
+            "Process standard",
+            "Product standard",
+            "ISO certificate"
+          ],
+          "a": 1,
+          "why": "It is about the form of an output, so it is a product standard."
+        },
+        {
+          "q": "A rule on how to conduct a design review is a…",
+          "options": [
+            "Product standard",
+            "Coding style",
+            "Process standard",
+            "Metric"
+          ],
+          "a": 2,
+          "why": "It describes how an activity is done."
+        },
+        {
+          "q": "A company is ISO 9001 certified. What does this guarantee?",
+          "options": [
+            "Its software has no bugs",
+            "It has a defined quality process and follows it",
+            "Its prices are lowest",
+            "It uses agile methods"
+          ],
+          "a": 1,
+          "why": "ISO 9001 certifies the process is defined and followed, not product quality."
+        }
+      ],
+      cards: [
+        {
+          "front": "Product vs process standards?",
+          "back": "Product standards apply to the outputs (documents, code style, forms); process standards apply to how work is done (reviews, releases, change control)."
+        },
+        {
+          "front": "Three reasons standards are important?",
+          "back": "They capture best practice, define what quality means for the company, and give continuity when staff change."
+        },
+        {
+          "front": "What is ISO 9001?",
+          "back": "An international framework for quality management systems; the company defines and documents its own processes and can be certified."
+        }
+      ],
       questions: [
         {
           id: 'u5-q-standards',
@@ -899,8 +1315,54 @@ const unit5: Unit = {
       diagram: reviewProcess,
       trick: 'Review = "Before, During, After". Checklist faults = "Do Children In India Swim Everyday": Data, Control, I/O, Interface, Storage, Exception.',
       mistake: 'Saying inspections replace testing. They find different faults; they cannot check performance or real behaviour, so both are needed.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        {
+          "q": "In a program inspection, the code is…",
+          "options": [
+            "Run with test data",
+            "Read and checked line by line, without running it",
+            "Deployed to users",
+            "Rewritten from scratch"
+          ],
+          "a": 1,
+          "why": "Inspections are static: people read the code to find defects."
+        },
+        {
+          "q": "An inspector checks that every loop in a hospital booking module will end. Which fault class is this?",
+          "options": [
+            "Data faults",
+            "Interface faults",
+            "Storage management faults",
+            "Control faults"
+          ],
+          "a": 3,
+          "why": "Loop termination and correct conditions are control faults."
+        },
+        {
+          "q": "How do XP teams usually get the benefit of code review?",
+          "options": [
+            "Pair programming",
+            "Formal Fagan inspections only",
+            "No review at all"
+          ],
+          "a": 0,
+          "why": "Pair programming gives continuous informal review."
+        }
+      ],
+      cards: [
+        {
+          "front": "Three stages of the review process?",
+          "back": "Pre-review activities, review meeting, post-review activities."
+        },
+        {
+          "front": "Six fault classes in an inspection checklist?",
+          "back": "Data, control, input/output, interface, storage management, exception management faults."
+        },
+        {
+          "front": "Why are inspections still not enough alone?",
+          "back": "They cannot check performance, usability or real run-time behaviour, so testing is still needed."
+        }
+      ],
       questions: [
         {
           id: 'u5-q-inspections',
@@ -959,8 +1421,54 @@ const unit5: Unit = {
       diagram: metrics,
       trick: 'Control the Process, Predict from the Product: "C-P, P-P".',
       mistake: 'Mixing control and predictor metrics. Control = about the process; predictor = about the product.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        {
+          "q": "Average time to repair reported defects is a…",
+          "options": [
+            "Predictor metric",
+            "Control metric",
+            "CK metric",
+            "Fog index"
+          ],
+          "a": 1,
+          "why": "It measures the process, so it is a control metric."
+        },
+        {
+          "q": "Cyclomatic complexity of a college ERP module is used to guess how hard it is to maintain. This is a…",
+          "options": [
+            "Predictor metric",
+            "Control metric",
+            "Dynamic metric"
+          ],
+          "a": 0,
+          "why": "Product measures used to predict quality are predictor metrics."
+        },
+        {
+          "q": "Which is NOT a static product metric?",
+          "options": [
+            "Fan-in/fan-out",
+            "Depth of conditional nesting",
+            "Response time while running",
+            "Length of identifiers"
+          ],
+          "a": 2,
+          "why": "Response time is measured while the program runs, so it is dynamic."
+        }
+      ],
+      cards: [
+        {
+          "front": "Control vs predictor metrics?",
+          "back": "Control metrics measure the process to manage it; predictor metrics measure the product to predict its quality."
+        },
+        {
+          "front": "Six static product metrics?",
+          "back": "Fan-in/fan-out, length of code, cyclomatic complexity, length of identifiers, depth of conditional nesting, fog index."
+        },
+        {
+          "front": "Six CK object-oriented metrics?",
+          "back": "Weighted methods per class, depth of inheritance tree, number of children, coupling between object classes, response for a class, lack of cohesion in methods."
+        }
+      ],
       questions: [
         {
           id: 'u5-q-metrics',

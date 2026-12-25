@@ -17,10 +17,26 @@ None of them blocks studying, but fix any wrong item in `src/content/unitN.ts` a
 5. **Scrum terms**: the app uses the book's terms (product backlog, sprint, Scrum master, daily scrum, velocity) plus "product owner". The 10th edition's view of the Scrum master's role is gentler than some notes, so check this if your teacher's notes differ.
 6. **Scaling agile**: the app names SAFe only as an example of a scaling framework; it is not described in detail.
 
+## Unit 3: points to verify
+- Weather station use-case diagram (OO design answer): drawn from memory of Sommerville's figure. Report weather and report status go to the weather information system; the other use cases go to the control system.
+- Pipe and filter answer: the Unix pipe example (`cat file | sort | uniq`) and the college "results batch" example are our own additions, not from the book.
+- College management system (CIE 2): answered with Sommerville's four-layer information-system architecture, filled in with college modules.
+
+## Unit 4: points to verify
+- Maintenance effort split: fault repair about 24%, environment adaptation about 19%, adding or changing features about 58%, as remembered from the 10th edition figure.
+- Lehman's laws are left out (we believe the 10th edition dropped them from the main text).
+- "Test-after development" is not Sommerville's term. The answer contrasts it with the TDD benefits he lists.
+- Hospital management system (CIE 2): the paper gave no scenario details, so the test cases use typical facts (registration, booking, doctor-only records, allergy warning, billing).
+
+## Unit 5: points to verify
+- COCOMO II: the formulas are from memory (Effort = A × Size^B × M; early design A = 2.94; B from 1.1 to 1.24). The exact formula for B from the scale factors is not given.
+- Cone of uncertainty is given as "about 4 times too high or too low" at the start of a project.
+- Library management system (CIE 2): answered as risk identification, with six risks and their type, probability, effect and strategy.
+
 ## Voice and pronunciation
 
-- Reel 1 of Unit 1 is the only reel with generated voice so far, waiting for your approval. The other reels use the browser voice, with captions that work without sound.
-- After approval, listen to `audio-review/pronunciation-check.mp3` (made by `python scripts/make_audio.py --pron-test`): SRS, UML, CIM, PIM, PSM, XP, TDD, COCOMO, IEEE, CMM, "1..*". Fix any mistakes in `scripts/pronunciations.json`.
+- Voice approved by the user (2026-12-25). Audio is generated in one batch: Unit 1 first, then units 2–5. Reels without audio yet use the browser voice; captions work without sound.
+- Listen to `audio-review/pronunciation-check.mp3` (made by `python scripts/make_audio.py --pron-test`): SRS, UML, CIM, PIM, PSM, XP, TDD, COCOMO, IEEE, CMM, "1..*". Fix any mistakes in `scripts/pronunciations.json`.
 
 ## Indian examples
 
