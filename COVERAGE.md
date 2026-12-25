@@ -8,16 +8,16 @@ Each row is one syllabus line, in syllabus order. "Audio" = real generated voice
 | # | Syllabus line | Topic id | Reel | Audio | Map | Points | Quiz | Cards | Exam questions |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Professional software development | `u1-prof` | 11 lines | yes | yes | 8 | 3 | 3 | 8m CIE, 5m likely, 5m read |
-| 2 | Software engineering ethics | `u1-ethics` | 11 lines | browser voice | yes | 7 | 3 | 3 | 5m likely |
-| 3 | Case studies | `u1-cases` | 9 lines | browser voice | yes | 5 | 3 | 3 | 5m likely, 5m read |
-| 4 | Software process models | `u1-models` | 10 lines | browser voice | yes | 9 | 3 | 3 | 8m likely, 8m likely, 5m likely |
-| 5 | Process activities | `u1-activities` | 8 lines | browser voice | yes | 7 | 3 | 3 | 8m likely, 5m likely |
-| 6 | Coping with change | `u1-change` | 9 lines | browser voice | yes | 9 | 3 | 3 | 8m likely, 5m likely |
-| 7 | Process improvement | `u1-improve` | 9 lines | browser voice | yes | 8 | 3 | 3 | 5m likely |
-| 8 | Agile methods | `u1-agile` | 9 lines | browser voice | yes | 8 | 3 | 3 | 8m likely, 5m read |
-| 9 | Plan-driven and agile development | `u1-plan-agile` | 10 lines | browser voice | yes | 8 | 3 | 3 | 7m CIE, 5m read |
-| 10 | Extreme programming | `u1-xp` | 9 lines | browser voice | yes | 7 | 3 | 3 | 8m likely, 5m likely |
-| 11 | Agile project management | `u1-agile-pm` | 9 lines | browser voice | yes | 9 | 3 | 3 | 8m likely, 5m likely |
+| 2 | Software engineering ethics | `u1-ethics` | 11 lines | yes | yes | 7 | 3 | 3 | 5m likely |
+| 3 | Case studies | `u1-cases` | 9 lines | yes | yes | 5 | 3 | 3 | 5m likely, 5m read |
+| 4 | Software process models | `u1-models` | 10 lines | yes | yes | 9 | 3 | 3 | 8m likely, 8m likely, 5m likely |
+| 5 | Process activities | `u1-activities` | 8 lines | yes | yes | 7 | 3 | 3 | 8m likely, 5m likely |
+| 6 | Coping with change | `u1-change` | 9 lines | yes | yes | 9 | 3 | 3 | 8m likely, 5m likely |
+| 7 | Process improvement | `u1-improve` | 9 lines | yes | yes | 8 | 3 | 3 | 5m likely |
+| 8 | Agile methods | `u1-agile` | 9 lines | yes | yes | 8 | 3 | 3 | 8m likely, 5m read |
+| 9 | Plan-driven and agile development | `u1-plan-agile` | 10 lines | yes | yes | 8 | 3 | 3 | 7m CIE, 5m read |
+| 10 | Extreme programming | `u1-xp` | 9 lines | yes | yes | 7 | 3 | 3 | 8m likely, 5m likely |
+| 11 | Agile project management | `u1-agile-pm` | 9 lines | yes | yes | 9 | 3 | 3 | 8m likely, 5m likely |
 | 12 | Scaling agile methods | `u1-scaling` | 9 lines | browser voice | yes | 7 | 3 | 3 | 8m likely, 5m read |
 
 **What each topic covers (exam points):**
@@ -42,16 +42,134 @@ Each row is one syllabus line, in syllabus order. "Audio" = real generated voice
 
 ## Unit 2
 
-Not built yet (hidden in the app).
+| # | Syllabus line | Topic id | Reel | Audio | Map | Points | Quiz | Cards | Exam questions |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Functional and non-functional requirements | `u2-fr-nfr` | 8 lines | browser voice | yes | 9 | 0 | 0 | 8m likely |
+| 2 | Software requirements document | `u2-srs` | no reel | - | yes | 7 | 0 | 0 | 5m likely |
+| 3 | Requirements specification | `u2-spec` | no reel | - | yes | 8 | 0 | 0 |  |
+| 4 | Requirements engineering processes | `u2-re-process` | 7 lines | browser voice | yes | 7 | 0 | 0 | 5m likely |
+| 5 | Requirements elicitation and analysis | `u2-elicit` | 8 lines | browser voice | yes | 9 | 0 | 0 | 5m CIE, 5m likely |
+| 6 | Requirements validation | `u2-valid` | 7 lines | browser voice | yes | 8 | 0 | 0 | 5m likely |
+| 7 | Requirements management | `u2-mgmt` | no reel | - | yes | 8 | 0 | 0 | 5m likely |
+| 8 | Context models | `u2-context` | no reel | - | yes | 7 | 0 | 0 | 5m likely |
+| 9 | Interaction models | `u2-interaction` | 8 lines | browser voice | yes | 8 | 0 | 0 | 7m CIE, 6m CIE, 4m CIE, 8m likely |
+| 10 | Structural models | `u2-structural` | 8 lines | browser voice | yes | 8 | 0 | 0 | 8m CIE |
+| 11 | Behavioral models | `u2-behavioral` | 7 lines | browser voice | yes | 8 | 0 | 0 | 8m likely |
+| 12 | Model-driven engineering | `u2-mde` | 8 lines | browser voice | yes | 8 | 0 | 0 | 5m likely |
+
+**What each topic covers (exam points):**
+
+- **Functional and non-functional requirements**: Requirements; User requirements; System requirements; Functional requirements; Non-functional requirements; Product requirements; Organizational requirements; External requirements; Measurable NFRs
+- **The software requirements document (SRS)**: Definition; WHAT, not HOW; Many readers; Level of detail; IEEE structure (1); IEEE structure (2); System evolution chapter
+- **Requirements specification**: Definition; User vs system requirements; Five notations; Natural language guidelines; Problems of natural language; Structured specification; Tabular specification; Use cases
+- **Requirements engineering processes**: Requirements engineering (RE); Elicitation and analysis; Specification; Validation; Spiral view; Time spent varies; Requirements management
+- **Requirements elicitation and analysis**: Goal; Stakeholders; 1. Discovery and understanding; 2. Classification and organization; 3. Prioritization and negotiation; 4. Documentation; Interviewing; Ethnography; Stories and scenarios
+- **Requirements validation**: Definition; Why it matters; Validity check; Consistency check; Completeness check; Realism check; Verifiability check; Techniques
+- **Requirements management**: Definition; Why requirements change; Requirements identification; Change management process; Traceability policies; Tool support; Change management stages; Agile
+- **Context models**: System model; Four perspectives; Context model; System boundary; Simple notation; Process models; Mentcare example
+- **Interaction models: use cases and sequence diagrams**: Interaction models; Use case; Actor; Use case description; <<include>>; <<extend>>; Sequence diagram; Sequence notation
+- **Structural models: class diagrams**: Structural model; Class diagram; Class; Association; Multiplicity; Generalisation; Aggregation; Early modelling
+- **Behavioural models: data-driven and event-driven**: Behavioural model; Two kinds of stimulus; Data-driven modelling; Notation for data-driven; Event-driven modelling; State machine diagram; Microwave example; Superstates and state tables
+- **Model-driven engineering (MDE)**: MDE; Model-driven architecture (MDA); CIM; PIM; PSM; Executable UML (xUML); Benefits; Problems
+
+**CIE questions from the brief:**
+
+- CIE 1, 7 marks, "banking": answered (`u2-q-banking`)
+- CIE 1, 8 marks, "university management system": answered (`u2-q-university`)
+- CIE 1, 5 marks, "elicitation and analysis": answered (`u2-q-elicit`)
+- CIE 1, 6 marks, "online examination system": answered (`u2-q-online-exam`)
+- CIE 1, 4 marks, "use-case models and sequence models": answered (`u2-q-uc-vs-seq`)
 
 ## Unit 3
 
-Not built yet (hidden in the app).
+| # | Syllabus line | Topic id | Reel | Audio | Map | Points | Quiz | Cards | Exam questions |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Architectural design decisions | `u3-decisions` | 8 lines | browser voice | yes | 9 | 3 | 3 | 5m CIE, 8m likely |
+| 2 | Architectural views | `u3-views` | 7 lines | browser voice | yes | 8 | 3 | 3 | 5m likely |
+| 3 | Architectural patterns | `u3-patterns` | 7 lines | browser voice | yes | 8 | 3 | 3 | 5m CIE, 8m likely, 5m read |
+| 4 | Application architectures | `u3-app-arch` | 8 lines | browser voice | yes | 8 | 3 | 3 | 5m CIE, 5m read |
+| 5 | Object-oriented design using the UML | `u3-oo-design` | 7 lines | browser voice | yes | 8 | 3 | 3 | 8m likely |
+| 6 | Design patterns | `u3-design-patterns` | 7 lines | browser voice | yes | 8 | 3 | 3 | 5m likely |
+| 7 | Implementation issues | `u3-impl` | 7 lines | browser voice | yes | 8 | 3 | 3 | 8m likely |
+| 8 | Open source development | `u3-open-source` | no reel | - | yes | 8 | 3 | 3 | 5m likely |
+
+**What each topic covers (exam points):**
+
+- **Architectural design and its decisions**: Architectural design; First stage of design; Small vs large; Why make it explicit; Key decisions; Performance; Security; Safety and availability; Maintainability
+- **Architectural views (4+1 model)**: Why views; 4+1 view model; Logical view; Process view; Development view; Physical view; +1: use cases; Notation
+- **Architectural patterns**: Architectural pattern; MVC; Layered; Repository; Client-server; Pipe and filter; Layered example; Combining patterns
+- **Application architectures**: Application architecture; Uses; Transaction processing (TP); Transaction; TP structure; Information systems; Language processing systems; Compiler patterns
+- **Object-oriented design using the UML**: 1. Context and interactions; 2. Architectural design; 3. Identify object classes; 4. Design models; Three useful models; 5. Interface specification; Iterative; Right amount of design
+- **Design patterns**: Design pattern; Origin; Four elements; Observer; Facade; Iterator; Decorator; Benefit
+- **Implementation issues**: Reuse; Reuse levels; Costs of reuse; Configuration management; CM activities; Host-target development; Development platform tools; Deployment decisions
+- **Open source development**: Open source development; Roots; Examples; Business model; Key questions; GPL; LGPL and BSD; Licence management
+
+**CIE questions from the brief:**
+
+- CIE 2, 5 marks, "college management system": answered (`u3-q-college`)
+- CIE 2, 5 marks, "Pipe and filter": answered (`u3-q-pipe`)
+- CIE 2, 5 marks, "What is architectural design": answered (`u3-q-what-arch`)
 
 ## Unit 4
 
-Not built yet (hidden in the app).
+| # | Syllabus line | Topic id | Reel | Audio | Map | Points | Quiz | Cards | Exam questions |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Development testing | `u4-devtest` | 7 lines | browser voice | yes | 9 | 3 | 3 | 5m CIE, 5m likely, 5m likely |
+| 2 | Test-driven development | `u4-tdd` | 7 lines | browser voice | yes | 9 | 3 | 3 | 5m CIE, 8m likely |
+| 3 | Release testing | `u4-release` | 7 lines | browser voice | yes | 8 | 3 | 3 | 5m CIE, 8m likely |
+| 4 | User testing | `u4-user` | 7 lines | browser voice | yes | 7 | 3 | 3 | 8m likely |
+| 5 | Evolution processes | `u4-evo` | 7 lines | browser voice | yes | 8 | 3 | 3 | 8m likely |
+| 6 | Legacy systems | `u4-legacy` | 7 lines | browser voice | yes | 7 | 3 | 3 | 8m likely |
+| 7 | Software maintenance | `u4-maint` | 7 lines | browser voice | yes | 9 | 3 | 3 | 8m likely |
+
+**What each topic covers (exam points):**
+
+- **Development testing**: Goals of testing; Verification vs validation; Development testing; Unit testing; Automated unit tests; Choosing test cases; Component testing; Interface errors; System testing
+- **Test-driven development**: Definition; Origin; Step 1: identify; Step 2: write test; Step 3: implement; Benefit: code coverage; Benefit: regression testing; Benefit: debugging and documentation; Limits
+- **Release testing**: Definition; Goal; vs system testing; Black-box testing; Requirements-based testing; Scenario testing; Performance testing; Stress testing
+- **User testing**: Why needed; Alpha testing; Beta testing; Acceptance testing; Acceptance process; Negotiation; Agile and user testing
+- **Evolution processes**: Why software evolves; Life stages; Change proposals; Evolution process; Release planning; Change implementation; Urgent changes; Agile and handover
+- **Legacy systems**: Definition; Socio-technical system; Why not replace; Why hard to change; Assessment; Four strategies; Choosing a strategy
+- **Software maintenance**: Definition; Fault repairs; Environmental adaptation; Functionality addition; Maintenance costs; Maintenance prediction; Software reengineering; Refactoring; Refactoring vs reengineering
+
+**CIE questions from the brief:**
+
+- CIE 2, 5 marks, "test-after": answered (`u4-q-test-after`)
+- CIE 2, 5 marks, "Unit, component and system testing": answered (`u4-q-unit-comp-sys`)
+- CIE 2, 5 marks, "hospital management system": answered (`u4-q-hospital`)
 
 ## Unit 5
 
-Not built yet (hidden in the app).
+| # | Syllabus line | Topic id | Reel | Audio | Map | Points | Quiz | Cards | Exam questions |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Management activities | `u5-mgmt` | 7 lines | browser voice | yes | 8 | 3 | 3 | 5m likely |
+| 2 | Risk management | `u5-risk` | 7 lines | browser voice | yes | 8 | 3 | 3 | 5m CIE, 5m CIE |
+| 3 | Project planning | `u5-planning` | no reel | - | yes | 6 | 3 | 3 |  |
+| 4 | Software pricing | `u5-pricing` | no reel | - | yes | 8 | 3 | 3 | 5m likely |
+| 5 | Plan-driven development | `u5-plandriven` | 7 lines | browser voice | yes | 7 | 3 | 3 | 5m likely |
+| 6 | Project scheduling | `u5-schedule` | 7 lines | browser voice | yes | 9 | 3 | 3 | 8m likely |
+| 7 | Estimation techniques | `u5-estimation` | 7 lines | browser voice | yes | 9 | 3 | 3 | 5m CIE, 8m likely |
+| 8 | Software quality | `u5-quality` | 7 lines | browser voice | yes | 9 | 3 | 3 | 5m likely |
+| 9 | Software standards | `u5-standards` | no reel | - | yes | 8 | 3 | 3 | 5m likely |
+| 10 | Reviews and inspections | `u5-reviews` | 7 lines | browser voice | yes | 8 | 3 | 3 | 8m likely |
+| 11 | Software measurement and metrics | `u5-metrics` | no reel | - | yes | 9 | 3 | 3 | 5m likely |
+
+**What each topic covers (exam points):**
+
+- **Management activities**: Project management; Success criteria; Why software is harder; Project planning; Risk management; People management; Reporting; Proposal writing
+- **Risk management**: Risk; Project risks; Product risks; Business risks; Risk identification; Risk analysis; Risk planning; Risk monitoring
+- **Project planning**: Project planning; Proposal stage; Startup phase; Throughout the project; Uses of the plan; Two styles
+- **Software pricing**: Cost parts; Overheads; Market opportunity; Cost estimate uncertainty; Contractual terms; Requirements volatility; Financial health; Pricing to win
+- **Plan-driven development and the project plan**: Plan-driven development; For and against; Plan sections; Work breakdown; Supplementary plans; Planning process; Realistic planning
+- **Project scheduling**: Project scheduling; Task details; Milestones; Deliverables; Dependencies; Activity network; Critical path; Bar chart (Gantt chart); Realism
+- **Estimation techniques and COCOMO II**: Two techniques; Estimation uncertainty; Formula; Size measures; COCOMO II submodels; Early design model; Scale factors for B; Duration; Problems
+- **Software quality and quality management**: Quality management; Organization level; Project level; Independent team; Fitness for purpose; Quality attributes; Trade-offs; Process and product quality; Quality plan
+- **Software standards**: Why standards; Product standards; Process standards; Sources; ISO 9001; Certification; Limits; Making standards work
+- **Reviews and inspections**: Reviews; Pre-review activities; Review meeting; Post-review activities; Program inspections; Inspection checklist; Benefits; Agile
+- **Software measurement and metrics**: Software metric; Control metrics; Predictor metrics; Internal vs external attributes; Dynamic and static metrics; Static metrics; CK metrics (OO); Component analysis and ambiguity; Software analytics
+
+**CIE questions from the brief:**
+
+- CIE 2, 5 marks, "library management system": answered (`u5-q-library`)
+- CIE 2, 5 marks, "Risk management process": answered (`u5-q-risk-process`)
+- CIE 2, 5 marks, "Algorithmic cost modeling": answered (`u5-q-cost`)

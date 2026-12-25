@@ -28,7 +28,7 @@ for (let n = 1; n <= 5; n++) {
     if (!t) return out.push(`| ${i + 1} | ${line} | **MISSING** | | | | | | | |`);
     const audio = existsSync(`public/${audioPath(n, i)}.mp3`) ? 'yes' : 'browser voice';
     const qs = t.questions.map((q) => `${q.marks}m ${q.tag === 'cie' ? 'CIE' : q.tag === 'likely' ? 'likely' : 'read'}`).join(', ');
-    out.push(`| ${i + 1} | ${line} | \`${t.id}\` | ${t.reel.lines.length} lines | ${audio} | yes | ${t.points.length} | ${t.quiz.length} | ${t.cards.length} | ${qs} |`);
+    out.push(`| ${i + 1} | ${line} | \`${t.id}\` | ${t.reel ? t.reel.lines.length + " lines" : "no reel"} | ${t.reel ? audio : "-"} | yes | ${t.points.length} | ${t.quiz.length} | ${t.cards.length} | ${qs} |`);
   });
   out.push('', '**What each topic covers (exam points):**', '');
   for (const t of unit.topics) out.push(`- **${t.title}**: ${t.points.map((p) => p.k).join('; ')}`);
