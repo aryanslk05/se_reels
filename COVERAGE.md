@@ -18,7 +18,7 @@ Each row is one syllabus line, in syllabus order. "Audio" = real generated voice
 | 9 | Plan-driven and agile development | `u1-plan-agile` | 10 lines | yes | yes | 8 | 3 | 3 | 7m CIE, 5m read |
 | 10 | Extreme programming | `u1-xp` | 9 lines | yes | yes | 7 | 3 | 3 | 8m likely, 5m likely |
 | 11 | Agile project management | `u1-agile-pm` | 9 lines | yes | yes | 9 | 3 | 3 | 8m likely, 5m likely |
-| 12 | Scaling agile methods | `u1-scaling` | 9 lines | browser voice | yes | 7 | 3 | 3 | 8m likely, 5m read |
+| 12 | Scaling agile methods | `u1-scaling` | 9 lines | yes | yes | 7 | 3 | 3 | 8m likely, 5m read |
 
 **What each topic covers (exam points):**
 
@@ -44,18 +44,18 @@ Each row is one syllabus line, in syllabus order. "Audio" = real generated voice
 
 | # | Syllabus line | Topic id | Reel | Audio | Map | Points | Quiz | Cards | Exam questions |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Functional and non-functional requirements | `u2-fr-nfr` | 8 lines | browser voice | yes | 9 | 0 | 0 | 8m likely |
-| 2 | Software requirements document | `u2-srs` | no reel | - | yes | 7 | 0 | 0 | 5m likely |
-| 3 | Requirements specification | `u2-spec` | no reel | - | yes | 8 | 0 | 0 |  |
-| 4 | Requirements engineering processes | `u2-re-process` | 7 lines | browser voice | yes | 7 | 0 | 0 | 5m likely |
-| 5 | Requirements elicitation and analysis | `u2-elicit` | 8 lines | browser voice | yes | 9 | 0 | 0 | 5m CIE, 5m likely |
-| 6 | Requirements validation | `u2-valid` | 7 lines | browser voice | yes | 8 | 0 | 0 | 5m likely |
-| 7 | Requirements management | `u2-mgmt` | no reel | - | yes | 8 | 0 | 0 | 5m likely |
-| 8 | Context models | `u2-context` | no reel | - | yes | 7 | 0 | 0 | 5m likely |
-| 9 | Interaction models | `u2-interaction` | 8 lines | browser voice | yes | 8 | 0 | 0 | 7m CIE, 6m CIE, 4m CIE, 8m likely |
-| 10 | Structural models | `u2-structural` | 8 lines | browser voice | yes | 8 | 0 | 0 | 8m CIE |
-| 11 | Behavioral models | `u2-behavioral` | 7 lines | browser voice | yes | 8 | 0 | 0 | 8m likely |
-| 12 | Model-driven engineering | `u2-mde` | 8 lines | browser voice | yes | 8 | 0 | 0 | 5m likely |
+| 1 | Functional and non-functional requirements | `u2-fr-nfr` | 8 lines | browser voice | yes | 9 | 3 | 3 | 8m likely |
+| 2 | Software requirements document | `u2-srs` | no reel | - | yes | 7 | 3 | 3 | 5m likely |
+| 3 | Requirements specification | `u2-spec` | no reel | - | yes | 8 | 3 | 3 |  |
+| 4 | Requirements engineering processes | `u2-re-process` | 7 lines | browser voice | yes | 7 | 3 | 3 | 5m likely |
+| 5 | Requirements elicitation and analysis | `u2-elicit` | 8 lines | browser voice | yes | 9 | 3 | 3 | 5m CIE, 5m likely |
+| 6 | Requirements validation | `u2-valid` | 7 lines | browser voice | yes | 8 | 3 | 3 | 5m likely |
+| 7 | Requirements management | `u2-mgmt` | no reel | - | yes | 8 | 3 | 3 | 5m likely |
+| 8 | Context models | `u2-context` | no reel | - | yes | 7 | 3 | 3 | 5m likely |
+| 9 | Interaction models | `u2-interaction` | 8 lines | browser voice | yes | 8 | 3 | 3 | 7m CIE, 6m CIE, 4m CIE, 8m likely |
+| 10 | Structural models | `u2-structural` | 8 lines | browser voice | yes | 8 | 3 | 3 | 8m CIE |
+| 11 | Behavioral models | `u2-behavioral` | 7 lines | browser voice | yes | 8 | 3 | 3 | 8m likely |
+| 12 | Model-driven engineering | `u2-mde` | 8 lines | browser voice | yes | 8 | 3 | 3 | 5m likely |
 
 **What each topic covers (exam points):**
 

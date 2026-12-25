@@ -461,8 +461,54 @@ const unit2: Unit = {
       diagram: nfrTypes,
       trick: 'Functional = Verbs ("the system shall issue a ticket"). Non-functional = Adjectives ("fast, secure, available"). NFR types: "POE" = Product, Organizational, External.',
       mistake: 'Writing vague NFRs like "the app should be user-friendly". Always give a measure, e.g. "a new user can book a ticket within 3 minutes after 10 minutes of training".',
-      quiz: [],
-      cards: [],
+      quiz: [
+        {
+          "q": "\"The IRCTC site must handle 1 lakh users during Tatkal booking.\" This is a…",
+          "options": [
+            "Functional requirement",
+            "Non-functional (product) requirement",
+            "Organizational requirement",
+            "Domain requirement"
+          ],
+          "a": 1,
+          "why": "It limits how well the system performs (efficiency), so it is a product non-functional requirement."
+        },
+        {
+          "q": "\"The UPI app must follow RBI data-storage rules.\" Which type of NFR?",
+          "options": [
+            "Product",
+            "Organizational",
+            "External"
+          ],
+          "a": 2,
+          "why": "It comes from a regulator outside the system and its developer: an external (regulatory) requirement."
+        },
+        {
+          "q": "Which NFR is written in a testable way?",
+          "options": [
+            "The app should be user-friendly",
+            "The app should be fast",
+            "A new user can place an order within 3 minutes after 10 minutes of training",
+            "The app should be reliable"
+          ],
+          "a": 2,
+          "why": "It gives a measurable target, so it can be verified."
+        }
+      ],
+      cards: [
+        {
+          "front": "Functional vs non-functional requirement?",
+          "back": "Functional: what services the system gives and how it reacts to inputs. Non-functional: constraints on those services, like timing, reliability, standards, often for the whole system."
+        },
+        {
+          "front": "Three types of non-functional requirements?",
+          "back": "Product (usability, efficiency, dependability, security), organizational (environmental, operational, development), external (regulatory, ethical, legislative)."
+        },
+        {
+          "front": "User vs system requirements?",
+          "back": "User: plain-language statements for customers. System: detailed, exact descriptions of functions and constraints, may be part of the contract."
+        }
+      ],
       questions: [
         {
           id: 'u2-q-fr-nfr',
@@ -524,8 +570,53 @@ const unit2: Unit = {
       diagram: reqDocUsers,
       trick: 'Readers of the SRS: "C-M-E-T-M" = Customers, Managers, Engineers (system), Testers, Maintainers.',
       mistake: 'Putting design and code details in the SRS. The SRS describes WHAT the system should do; design describes HOW.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        {
+          "q": "The software requirements document should mainly describe…",
+          "options": [
+            "How the system will be coded",
+            "What the system should do",
+            "The project budget only"
+          ],
+          "a": 1,
+          "why": "It is a statement of WHAT to implement; design says HOW."
+        },
+        {
+          "q": "Which reader uses the SRS to write validation tests?",
+          "options": [
+            "Managers",
+            "System test engineers",
+            "System customers",
+            "Maintenance engineers"
+          ],
+          "a": 1,
+          "why": "Test engineers use the requirements to develop validation tests."
+        },
+        {
+          "q": "A small in-house agile team builds a canteen app. Its requirements document will usually be…",
+          "options": [
+            "Very long and formal",
+            "Short, often user stories",
+            "Not needed by law"
+          ],
+          "a": 1,
+          "why": "Detail depends on the process; agile teams keep requirements short."
+        }
+      ],
+      cards: [
+        {
+          "front": "What is the SRS?",
+          "back": "The official statement of what the system developers should implement, with user and system requirements."
+        },
+        {
+          "front": "IEEE SRS chapters?",
+          "back": "Preface, introduction, glossary, user requirements definition, system architecture, system requirements specification, system models, system evolution, appendices, index."
+        },
+        {
+          "front": "Five users of the requirements document?",
+          "back": "System customers, managers, system engineers, system test engineers, system maintenance engineers."
+        }
+      ],
       questions: [
         {
           id: 'u2-q-srs',
@@ -583,8 +674,53 @@ const unit2: Unit = {
       diagram: structuredSpec,
       trick: 'Structured form = "FDI-SOD-AR-PPS": Function, Description, Inputs, Source, Outputs, Destination, Action, Requires, Pre, Post, Side effects.',
       mistake: 'Mixing "shall" and "should" randomly. "Shall" = must have; "should" = nice to have.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        {
+          "q": "In natural language requirements, \"shall\" means…",
+          "options": [
+            "Desirable",
+            "Mandatory",
+            "Optional, for later"
+          ],
+          "a": 1,
+          "why": "Use \"shall\" for mandatory and \"should\" for desirable requirements."
+        },
+        {
+          "q": "Which is NOT a field of a structured specification form?",
+          "options": [
+            "Pre-condition",
+            "Side effects",
+            "Programmer name",
+            "Inputs"
+          ],
+          "a": 2,
+          "why": "The form has function, description, inputs, source, outputs, destination, action, requires, pre- and post-condition, side effects."
+        },
+        {
+          "q": "A hospital booking rule has many conditions, each with a different action. Best way to specify it?",
+          "options": [
+            "One long sentence",
+            "A tabular specification",
+            "A context diagram"
+          ],
+          "a": 1,
+          "why": "Tables show many conditions and their actions clearly."
+        }
+      ],
+      cards: [
+        {
+          "front": "Five ways to write a system requirements specification?",
+          "back": "Natural language sentences, structured natural language, design description languages, graphical notations (UML), mathematical specifications."
+        },
+        {
+          "front": "Problems with natural language requirements?",
+          "back": "Ambiguity, over-flexibility (many ways to say the same thing), and lack of modularization."
+        },
+        {
+          "front": "Guidelines for natural language requirements?",
+          "back": "Standard format, shall vs should, highlight key parts, avoid jargon, give a rationale."
+        }
+      ],
       questions: [],
     },
 
@@ -620,8 +756,52 @@ const unit2: Unit = {
       diagram: reSpiral,
       trick: 'RE = "E-S-V" on repeat: Elicit, Specify, Validate. Like a spiral staircase: each round you go deeper.',
       mistake: 'Drawing RE as a one-way waterfall. Sommerville shows it as an iterative spiral.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        {
+          "q": "The three main activities of requirements engineering are…",
+          "options": [
+            "Design, code, test",
+            "Elicitation and analysis, specification, validation",
+            "Planning, estimation, scheduling"
+          ],
+          "a": 1,
+          "why": "Sommerville shows these three in a spiral."
+        },
+        {
+          "q": "In the spiral view, the order of detail across loops is…",
+          "options": [
+            "System → user → business",
+            "Business → user → system",
+            "User → system → business"
+          ],
+          "a": 1,
+          "why": "Early loops give business requirements, later loops add user and then system detail."
+        },
+        {
+          "q": "A college ERP team writes fee requirements, shows them to the accounts office, and finds a missing refund rule. They go back and ask more questions. This shows RE is…",
+          "options": [
+            "Iterative",
+            "Linear",
+            "Optional"
+          ],
+          "a": 0,
+          "why": "The activities interleave and repeat in a spiral."
+        }
+      ],
+      cards: [
+        {
+          "front": "Define requirements engineering.",
+          "back": "The process of finding out, analysing, documenting and checking the services and constraints of a system."
+        },
+        {
+          "front": "Three RE activities?",
+          "back": "Elicitation and analysis, specification, validation (plus requirements management)."
+        },
+        {
+          "front": "Why is RE drawn as a spiral?",
+          "back": "The activities repeat; each loop adds detail, from business to user to system requirements."
+        }
+      ],
       questions: [
         {
           id: 'u2-q-re-process',
@@ -681,8 +861,53 @@ const unit2: Unit = {
       diagram: elicitCycle,
       trick: 'Process = "D-C-P-D": Discover, Classify, Prioritize, Document. Techniques = "I-E-S": Interview, Ethnography, Scenarios.',
       mistake: 'Listing only the techniques. The CIE question asks about the process: draw the 4-activity cycle first, then the techniques and problems.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        {
+          "q": "Which activity settles conflicts between stakeholders?",
+          "options": [
+            "Discovery",
+            "Classification and organization",
+            "Prioritization and negotiation",
+            "Documentation"
+          ],
+          "a": 2,
+          "why": "Prioritization and negotiation finds and resolves conflicts."
+        },
+        {
+          "q": "An analyst sits in a hospital reception for a week to see how bookings really happen. This technique is…",
+          "options": [
+            "Closed interview",
+            "Ethnography",
+            "Prototyping"
+          ],
+          "a": 1,
+          "why": "Ethnography is observing people doing their real work."
+        },
+        {
+          "q": "Which is a known problem of elicitation?",
+          "options": [
+            "Stakeholders always know exactly what they want",
+            "Stakeholders express needs in their own terms",
+            "There is only one stakeholder"
+          ],
+          "a": 1,
+          "why": "Stakeholders use their own words and domain knowledge, which engineers may not understand."
+        }
+      ],
+      cards: [
+        {
+          "front": "Four activities of elicitation and analysis?",
+          "back": "Requirements discovery and understanding, classification and organization, prioritization and negotiation, documentation."
+        },
+        {
+          "front": "Closed vs open interview?",
+          "back": "Closed: fixed list of questions. Open: no set agenda, explore issues freely."
+        },
+        {
+          "front": "Parts of a scenario?",
+          "back": "Starting situation, normal flow, what can go wrong, other concurrent activities, state at the end."
+        }
+      ],
       questions: [
         {
           id: 'u2-q-elicit',
@@ -761,8 +986,53 @@ const unit2: Unit = {
       diagram: validationDiag,
       trick: 'Checks = "V-C-C-R-V": Validity, Consistency, Completeness, Realism, Verifiability ("Very Clever Cats Rarely Vanish").',
       mistake: 'Confusing validation of requirements with system testing. Requirements validation happens on the document, before the system exists.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        {
+          "q": "\"Results must be shown quickly.\" Which validation check does this fail?",
+          "options": [
+            "Consistency",
+            "Verifiability",
+            "Realism"
+          ],
+          "a": 1,
+          "why": "It cannot be tested because \"quickly\" is not measurable."
+        },
+        {
+          "q": "Two requirements in the exam portal SRS contradict each other. Which check catches this?",
+          "options": [
+            "Completeness",
+            "Validity",
+            "Consistency",
+            "Realism"
+          ],
+          "a": 2,
+          "why": "Consistency means no conflicting requirements."
+        },
+        {
+          "q": "Which is a requirements validation technique?",
+          "options": [
+            "Prototyping",
+            "Refactoring",
+            "Pair programming"
+          ],
+          "a": 0,
+          "why": "Reviews, prototyping and test-case generation are the validation techniques."
+        }
+      ],
+      cards: [
+        {
+          "front": "Five requirements validation checks?",
+          "back": "Validity, consistency, completeness, realism, verifiability."
+        },
+        {
+          "front": "Three validation techniques?",
+          "back": "Requirements reviews, prototyping, test-case generation."
+        },
+        {
+          "front": "Why validate requirements?",
+          "back": "Requirement errors found late are very costly, because design and code must also change."
+        }
+      ],
       questions: [
         {
           id: 'u2-q-validation',
@@ -807,8 +1077,52 @@ const unit2: Unit = {
       diagram: changeMgmt,
       trick: 'Planning needs "I-C-T-T": Identification, Change process, Traceability, Tools.',
       mistake: 'Changing the code first and the document later. Update the requirements document before (or with) the code.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        {
+          "q": "Giving every requirement a unique ID is part of…",
+          "options": [
+            "Requirements identification",
+            "Ethnography",
+            "Prototyping"
+          ],
+          "a": 0,
+          "why": "Identification lets requirements be referenced and traced."
+        },
+        {
+          "q": "In change management, estimating the effort of a change happens in…",
+          "options": [
+            "Problem analysis",
+            "Change analysis and costing",
+            "Change implementation"
+          ],
+          "a": 1,
+          "why": "This stage finds affected requirements and estimates cost before accepting the change."
+        },
+        {
+          "q": "RBI changes a UPI limit after the app is built. Which tells the team which modules are affected?",
+          "options": [
+            "Traceability links",
+            "A context model",
+            "Ethnography"
+          ],
+          "a": 0,
+          "why": "Traceability records links between requirements and design."
+        }
+      ],
+      cards: [
+        {
+          "front": "Requirements management planning decides…",
+          "back": "Requirements identification, a change management process, traceability policies, tool support."
+        },
+        {
+          "front": "Stages of requirements change management?",
+          "back": "Problem analysis and change specification, change analysis and costing, change implementation."
+        },
+        {
+          "front": "Why do requirements change?",
+          "back": "Business and technical environment changes, payers and users differ, many stakeholders with different priorities."
+        }
+      ],
       questions: [
         {
           id: 'u2-q-mgmt',
@@ -852,8 +1166,52 @@ const unit2: Unit = {
       diagram: mentcareContext,
       trick: 'Context = "Who are my neighbours?" The system is the house; the other systems are the houses next to it.',
       mistake: 'Drawing internal parts of the system in a context model. Only the system as one box and the external systems around it.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        {
+          "q": "A context model mainly shows…",
+          "options": [
+            "The classes inside the system",
+            "The system and the other systems around it",
+            "The states of the system"
+          ],
+          "a": 1,
+          "why": "It shows the operational context and the system boundary."
+        },
+        {
+          "q": "What does a simple context diagram NOT show?",
+          "options": [
+            "Which external systems exist",
+            "The nature of each relationship",
+            "The system being built"
+          ],
+          "a": 1,
+          "why": "It only shows that links exist; process models add detail."
+        },
+        {
+          "q": "For a college ERP, which belongs in its context model?",
+          "options": [
+            "The Student class",
+            "The bank payment gateway",
+            "The Login use case"
+          ],
+          "a": 1,
+          "why": "External systems like the payment gateway sit outside the boundary."
+        }
+      ],
+      cards: [
+        {
+          "front": "Four model perspectives?",
+          "back": "External (context), interaction, structural, behavioural."
+        },
+        {
+          "front": "What is a system boundary?",
+          "back": "The line between what is inside the system and what is outside; decided early with stakeholders."
+        },
+        {
+          "front": "What supports a context model?",
+          "back": "Process models, such as UML activity diagrams, showing how the system is used in business processes."
+        }
+      ],
       questions: [
         {
           id: 'u2-q-context',
@@ -911,8 +1269,52 @@ const unit2: Unit = {
       diagram: bankingUC,
       trick: 'Include = "INcluded INside every time". Extend = "EXTra, only sometimes". Arrow direction: include points to the helper, extend points to the base.',
       mistake: 'Drawing arrows from actors to use cases, or solid arrows for include/extend. Actor links are plain lines; include/extend are dashed arrows with the stereotype label.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        {
+          "q": "Every food delivery order must run \"Make payment\". The link from Place order to Make payment is…",
+          "options": [
+            "<<extend>>",
+            "<<include>>",
+            "Generalisation"
+          ],
+          "a": 1,
+          "why": "Include is for a step that always runs as part of the base use case."
+        },
+        {
+          "q": "In <<extend>>, the dashed arrow points…",
+          "options": [
+            "From the base to the extension",
+            "From the extension to the base",
+            "From the actor to the use case"
+          ],
+          "a": 1,
+          "why": "The optional extending use case points to the base use case."
+        },
+        {
+          "q": "In a sequence diagram, time runs…",
+          "options": [
+            "Left to right",
+            "Top to bottom",
+            "Bottom to top"
+          ],
+          "a": 1,
+          "why": "Messages are read from top to bottom along the lifelines."
+        }
+      ],
+      cards: [
+        {
+          "front": "Include vs extend?",
+          "back": "Include: always runs, arrow to the included use case. Extend: optional, arrow to the base. Both dashed with the label."
+        },
+        {
+          "front": "Parts of a sequence diagram?",
+          "back": "Actors and objects on top, dashed lifelines, labelled message arrows, dashed replies, alt boxes for choices."
+        },
+        {
+          "front": "Use case diagram vs sequence diagram?",
+          "back": "Use case: who does which task, no time order. Sequence: the time-ordered messages for one use case."
+        }
+      ],
       questions: [
         {
           id: 'u2-q-banking',
@@ -1066,8 +1468,52 @@ const unit2: Unit = {
       diagram: universityClass,
       trick: 'Triangle = "Is a" (Teacher is a Person). Diamond = "Has a" (University has Departments). The shape always sits at the parent / whole end.',
       mistake: 'Putting the triangle or diamond at the wrong end, or forgetting multiplicities. Examiners check both.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        {
+          "q": "Student and Professor both inherit from Person. This relationship is drawn with…",
+          "options": [
+            "A hollow diamond",
+            "A hollow triangle at Person",
+            "A dashed arrow"
+          ],
+          "a": 1,
+          "why": "Generalisation uses a hollow triangle at the superclass."
+        },
+        {
+          "q": "\"A department offers one or more courses.\" The multiplicity at the Course end is…",
+          "options": [
+            "1",
+            "0..1",
+            "1..*"
+          ],
+          "a": 2,
+          "why": "One or more is written 1..*."
+        },
+        {
+          "q": "A university is made up of departments. Which UML link?",
+          "options": [
+            "Aggregation",
+            "Generalisation",
+            "Dependency"
+          ],
+          "a": 0,
+          "why": "Aggregation is a part-of / has-a link, with a diamond at the whole."
+        }
+      ],
+      cards: [
+        {
+          "front": "Three parts of a class box?",
+          "back": "Class name, attributes, operations."
+        },
+        {
+          "front": "Generalisation vs aggregation?",
+          "back": "Generalisation: is-a, triangle at the superclass. Aggregation: part-of, diamond at the whole."
+        },
+        {
+          "front": "What is multiplicity?",
+          "back": "How many objects take part in an association, e.g. 1, 0..1, 1..*, *."
+        }
+      ],
       questions: [
         {
           id: 'u2-q-university',
@@ -1135,8 +1581,52 @@ const unit2: Unit = {
       diagram: microwaveState,
       trick: 'Data in → activity diagram ("pipeline"). Event happens → state diagram ("switchboard").',
       mistake: 'Drawing a flowchart instead of a state diagram. State boxes are conditions ("Waiting"), and arrows are labelled with EVENTS ("door closed"), not actions.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        {
+          "q": "Which model best shows how a microwave reacts to button presses?",
+          "options": [
+            "Activity diagram",
+            "State diagram",
+            "Class diagram"
+          ],
+          "a": 1,
+          "why": "Event-driven behaviour is shown with state machine diagrams."
+        },
+        {
+          "q": "In a state diagram, transitions are labelled with…",
+          "options": [
+            "Events",
+            "Class names",
+            "Attributes"
+          ],
+          "a": 0,
+          "why": "An arrow shows the event that moves the system from one state to another."
+        },
+        {
+          "q": "A payroll system reads timesheets and produces payslips. Best behavioural model?",
+          "options": [
+            "Data-driven (activity diagram)",
+            "Event-driven (state diagram)",
+            "Context model"
+          ],
+          "a": 0,
+          "why": "It processes input data into output, so data-driven modelling fits."
+        }
+      ],
+      cards: [
+        {
+          "front": "Data-driven vs event-driven modelling?",
+          "back": "Data-driven: processing of input data to output (activity, sequence diagrams). Event-driven: response to events (state diagrams)."
+        },
+        {
+          "front": "State diagram notation?",
+          "back": "Rounded boxes for states, arrows labelled with events, a filled dot for the start."
+        },
+        {
+          "front": "What is a superstate?",
+          "back": "A state that groups several inner states, to keep the diagram simple."
+        }
+      ],
       questions: [
         {
           id: 'u2-q-state',
@@ -1204,8 +1694,52 @@ const unit2: Unit = {
       diagram: mdaDiag,
       trick: 'MDA ladder "C-P-P-Code": CIM → PIM → PSM → Code. Each step down adds more computer detail.',
       mistake: 'Saying MDE means "drawing UML before coding". In MDE the models themselves are transformed into code automatically.',
-      quiz: [],
-      cards: [],
+      quiz: [
+        {
+          "q": "In MDA, the model with no platform detail that shows how the system works is the…",
+          "options": [
+            "CIM",
+            "PIM",
+            "PSM"
+          ],
+          "a": 1,
+          "why": "The platform independent model describes operation without implementation detail."
+        },
+        {
+          "q": "One PIM of a railway booking system is turned into a Java version and a .NET version. These are…",
+          "options": [
+            "Two CIMs",
+            "Two PSMs",
+            "Two use cases"
+          ],
+          "a": 1,
+          "why": "Each platform gets its own platform specific model."
+        },
+        {
+          "q": "Which is a problem of MDE?",
+          "options": [
+            "It works only for small programs",
+            "Translators are costly and models may not suit implementation",
+            "It forbids UML"
+          ],
+          "a": 1,
+          "why": "Sommerville lists translator cost and abstract models not suiting implementation."
+        }
+      ],
+      cards: [
+        {
+          "front": "What is model-driven engineering?",
+          "back": "Development where models, not programs, are the main outputs, and code is generated from them."
+        },
+        {
+          "front": "MDA model levels?",
+          "back": "CIM (computation independent), PIM (platform independent), PSM (platform specific), then executable code."
+        },
+        {
+          "front": "Advantage of MDE?",
+          "back": "Higher abstraction; porting to a new platform only needs a new translator."
+        }
+      ],
       questions: [
         {
           id: 'u2-q-mde',

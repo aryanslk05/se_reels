@@ -17,6 +17,12 @@ None of them blocks studying, but fix any wrong item in `src/content/unitN.ts` a
 5. **Scrum terms**: the app uses the book's terms (product backlog, sprint, Scrum master, daily scrum, velocity) plus "product owner". The 10th edition's view of the Scrum master's role is gentler than some notes, so check this if your teacher's notes differ.
 6. **Scaling agile**: the app names SAFe only as an example of a scaling framework; it is not described in detail.
 
+## Unit 2: points to verify
+- Microwave state diagram is simplified from Sommerville's figure (Cancel and door-open during Operation are left out).
+- Enduring vs volatile requirements are not covered under requirements management.
+- Mentcare context diagram systems are from memory of the book's figure.
+- University class diagram uses a hollow (aggregation) diamond between University and Department.
+
 ## Unit 3: points to verify
 - Weather station use-case diagram (OO design answer): drawn from memory of Sommerville's figure. Report weather and report status go to the weather information system; the other use cases go to the control system.
 - Pipe and filter answer: the Unix pipe example (`cat file | sort | uniq`) and the college "results batch" example are our own additions, not from the book.
